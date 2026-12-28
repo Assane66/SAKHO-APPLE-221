@@ -24,7 +24,7 @@ export function WhatsAppFAB() {
   }, []);
 
   return (
-    <Link href={whatsappLink} target="_blank" rel="noopener noreferrer" className="fixed bottom-5 right-5 z-50 h-16 w-16 transition-transform hover:scale-110">
+    <Link href={whatsappLink} target="_blank" rel="noopener noreferrer" className="fixed bottom-24 right-4 md:bottom-5 md:right-5 z-50 h-16 w-16 transition-transform hover:scale-110">
       <Image
         src={iconUrl}
         alt="Contactez-nous sur WhatsApp"

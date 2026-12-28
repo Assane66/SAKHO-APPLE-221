@@ -36,6 +36,8 @@ export default function EditProductPage() {
   const [categoryId, setCategoryId] = useState('');
   const [thumbnail, setThumbnail] = useState('');
   const [batteryHealth, setBatteryHealth] = useState('');
+  const [condition, setCondition] = useState<'Scellé' | 'Venant' | '2ème main'>('Venant');
+  const [colors, setColors] = useState('');
   const [keywords, setKeywords] = useState('');
   const [variants, setVariants] = useState<ProductVariant[]>([{ storage: '', price: 0 }]);
   const [hasIMEI, setHasIMEI] = useState(false);
@@ -92,6 +94,8 @@ export default function EditProductPage() {
                 setCategoryId(productData.categoryId);
                 setThumbnail(productData.thumbnail);
                 setBatteryHealth(productData.batteryHealth);
+                if (productData.condition) setCondition(productData.condition);
+                setColors((productData.colors || []).join(', '));
                 setKeywords(productData.keywords.join(', '));
                 setVariants(productData.variants);
                 setHasIMEI(productData.hasIMEI || false);
@@ -218,6 +222,8 @@ export default function EditProductPage() {
         categoryId,
         thumbnail,
         batteryHealth,
+        condition,
+        colors: colors.split(',').map(c => c.trim()).filter(Boolean),
         keywords: keywords.split(',').map(k => k.trim()).filter(k => k),
         variants,
         hasIMEI,
@@ -406,6 +412,22 @@ export default function EditProductPage() {
                             <Label htmlFor="battery-health">Santé de la batterie</Label>
                             <Input id="battery-health" value={batteryHealth} onChange={(e) => setBatteryHealth(e.target.value)} placeholder="Ex: 90-100%" />
                         </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="condition">État (badge boutique)</Label>
+                            <Select value={condition} onValueChange={(v) => setCondition(v as typeof condition)}>
+                                <SelectTrigger id="condition"><SelectValue /></SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="Scellé">Scellé</SelectItem>
+                                    <SelectItem value="Venant">Venant</SelectItem>
+                                    <SelectItem value="2ème main">2ème main</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div className="space-y-2">
+                            <Label htmlFor="colors">Couleurs (séparées par des virgules)</Label>
+                            <Input id="colors" value={colors} onChange={(e) => setColors(e.target.value)} placeholder="Ex: Noir, Blanc, Bleu" />
+                        </div>
+
 
                         {/* Badges Marketing & Vedettes */}
                         <div className="p-3 bg-muted/40 rounded-xl border space-y-3">

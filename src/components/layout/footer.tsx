@@ -1,189 +1,47 @@
-'use client';
-
-import Link from "next/link";
-import { MapPin, Phone, Mail } from "lucide-react";
-import { db } from "@/lib/firebase";
-import { doc, getDoc } from "firebase/firestore";
-import Image from "next/image";
-import { useState, useEffect } from "react";
-import { splitPhoneNumbers } from "@/lib/phone-utils";
-
-interface SettingsData {
-  shopName?: string;
-  contactEmail?: string;
-  contactPhone?: string;
-  address?: string;
-  facebookUrl?: string;
-  instagramUrl?: string;
-  tiktokUrl?: string;
-  logoUrl?: string;
-  logo?: string;
-  footerText?: string;
-}
-
-async function getSettings(): Promise<SettingsData> {
-    try {
-        const settingsRef = doc(db, 'settings', 'general');
-        const docSnap = await getDoc(settingsRef);
-        if (docSnap.exists()) {
-            return docSnap.data() as SettingsData;
-        }
-        return {};
-    } catch (error) {
-        console.error("Failed to fetch settings for footer:", error);
-        return {};
-    }
-}
+import Link from 'next/link';
+import { MapPin, Phone } from 'lucide-react';
 
 export function Footer() {
-  const [settings, setSettings] = useState<SettingsData>({});
-
-  useEffect(() => {
-    getSettings().then(setSettings);
-  }, []);
-
-  const shopName = settings.shopName || 'Sakho Apple';
-  const address = settings.address || 'Medina Rue 37 angle 20, Dakar';
-  const contactPhones = splitPhoneNumbers(settings.contactPhone || '+221781395893');
-  const contactEmail = settings.contactEmail || 'sakho1555@gmail.com';
-  const facebookUrl = settings.facebookUrl;
-  const instagramUrl = settings.instagramUrl;
-  const tiktokUrl = settings.tiktokUrl || 'https://vm.tiktok.com/ZMHgBjJwjqgsS-ysH6R/';
-
   return (
-    <footer className="relative bg-secondary/30 border-t border-border/50">
-      {/* Gold top divider */}
-      <div className="gold-divider" />
-
-      <div className="container py-14 px-4 md:px-6">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-
-          {/* Brand Column */}
-          <div className="space-y-4">
-            <Link href="/" className="flex items-center space-x-3 group">
-              {(settings.logoUrl || settings.logo) ? (
-                <Image
-                  src={settings.logoUrl || settings.logo || ''}
-                  alt={`${shopName} Logo`} width={42} height={42}
-                  className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105"
-                />
-              ) : null}
-              <span className="brand-wordmark" translate="no">{shopName}</span>
-            </Link>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {settings.footerText || 'Votre expert iPhone au Sénégal. Qualité, authenticité et service garantis.'}
-            </p>
+    <footer className="mt-16 bg-[#eef7ec] pb-28 pt-10 md:pb-10">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0b7a00] text-base font-black text-white">SA</span>
+            <span className="text-lg font-black leading-none text-[#0a2e12]">Sakho<br />Apple</span>
           </div>
-
-          {/* Navigation */}
-          <div className="space-y-4">
-            <h4 className="font-headline font-semibold text-sm tracking-widest uppercase text-muted-foreground">Navigation</h4>
-            <ul className="space-y-2">
-              {[
-                { href: '/exchange', label: 'Échange' },
-                { href: '/products', label: 'Nos Produits' },
-                { href: '/about', label: 'Qui sommes-nous ?' },
-              ].map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground hover:text-primary transition-colors duration-200 flex items-center gap-2 group"
-                  >
-                    <span className="h-px w-4 bg-primary/0 group-hover:bg-primary transition-all duration-300" />
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="space-y-4">
-            <h4 className="font-headline font-semibold text-sm tracking-widest uppercase text-muted-foreground">Contact</h4>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-start gap-3 text-muted-foreground">
-                <MapPin className="h-4 w-4 mt-0.5 text-primary flex-shrink-0" />
-                <span>{address}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <Phone className="h-4 w-4 text-primary flex-shrink-0" />
-                <div className="flex flex-col gap-1">
-                  {contactPhones.map((phone) => (
-                    <a
-                      key={phone}
-                      href={`tel:${phone}`}
-                      className="text-muted-foreground hover:text-primary transition-colors duration-200"
-                    >
-                      {phone}
-                    </a>
-                  ))}
-                </div>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 text-primary flex-shrink-0" />
-                <a
-                  href={`mailto:${contactEmail}`}
-                  className="text-muted-foreground hover:text-primary transition-colors duration-200 break-all"
-                >
-                  {contactEmail}
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          {/* Social */}
-          <div className="space-y-4">
-            <h4 className="font-headline font-semibold text-sm tracking-widest uppercase text-muted-foreground">Suivez-nous</h4>
-            <div className="flex items-center gap-3">
-              <Link
-                href={facebookUrl || 'https://facebook.com'}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary border border-border hover:border-primary/50 hover:bg-primary/10 transition-all duration-200 text-muted-foreground hover:text-primary"
-              >
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/>
-                </svg>
-              </Link>
-              <Link
-                href={instagramUrl || 'https://instagram.com'}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary border border-border hover:border-primary/50 hover:bg-primary/10 transition-all duration-200 text-muted-foreground hover:text-primary"
-              >
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-                </svg>
-              </Link>
-              <Link
-                href={tiktokUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="TikTok"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary border border-border hover:border-primary/50 hover:bg-primary/10 transition-all duration-200 text-muted-foreground hover:text-primary"
-              >
-                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.96a8.17 8.17 0 004.78 1.52V7.01a4.85 4.85 0 01-1.01-.32z"/>
-                </svg>
-              </Link>
-            </div>
+          <p className="mt-3 text-sm font-medium text-[#4a5d4e]">Boutique de téléphones à la Médina, Dakar. Paiement à la livraison : Wave, Orange Money ou espèces. Facture à chaque achat.</p>
+          <div className="mt-4 flex gap-2">
+            <a href="https://wa.me/221781395893" target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#0b7a00] px-4 py-2 text-sm font-bold text-white">WhatsApp</a>
+            <a href="tel:+221781395893" className="rounded-full border-2 border-[#0b7a00] px-4 py-2 text-sm font-bold text-[#0a2e12]">Appeler</a>
           </div>
         </div>
-
-        {/* Bottom */}
-        <div className="mt-12 pt-6 border-t border-border/50 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-muted-foreground">
-            &copy; {new Date().getFullYear()} <span className="gold-text font-semibold" translate="no">{shopName}</span>. Tous droits réservés.
-          </p>
-          <p className="text-xs text-muted-foreground/60">
-            Qualité • Authenticité • Excellence
-          </p>
+        <div>
+          <h4 className="font-black text-[#0a2e12]">Acheter</h4>
+          <ul className="mt-3 space-y-2 text-sm font-medium text-[#4a5d4e]">
+            <li><Link href="/products?cat=iphone">iPhone</Link></li>
+            <li><Link href="/products?cat=samsung">Samsung</Link></li>
+            <li><Link href="/products?cat=pixel">Google Pixel</Link></li>
+            <li><Link href="/products?cat=accessoires">Accessoires Apple</Link></li>
+            <li><Link href="/exchange">Échanger mon téléphone</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-black text-[#0a2e12]">Vous aider</h4>
+          <ul className="mt-3 space-y-2 text-sm font-medium text-[#4a5d4e]">
+            <li><Link href="/#infos">Livraison et garantie</Link></li>
+            <li><Link href="/about">Qui sommes-nous ?</Link></li>
+            <li><Link href="/cart">Mon panier</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-black text-[#0a2e12]">Nous trouver</h4>
+          <p className="mt-3 flex items-start gap-2 text-sm font-medium text-[#4a5d4e]"><MapPin className="mt-0.5 h-4 w-4 shrink-0" />Medina Rue 37 angle 20, Dakar, Sénégal</p>
+          <p className="mt-2 flex items-center gap-2 text-sm font-medium text-[#4a5d4e]"><Phone className="h-4 w-4 shrink-0" />78 139 58 93 · 70 377 97 97</p>
+          <p className="mt-2 text-sm font-medium text-[#4a5d4e]">sakho1555@gmail.com</p>
         </div>
       </div>
+      <p className="mx-auto mt-8 max-w-6xl px-4 text-xs font-medium text-[#4a5d4e]">© {new Date().getFullYear()} Sakho Apple. Tous droits réservés.</p>
     </footer>
   );
 }

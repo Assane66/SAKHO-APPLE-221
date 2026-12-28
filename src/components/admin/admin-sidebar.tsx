@@ -22,6 +22,7 @@ const navLinks = [
   { href: "/admin/customers", label: "Clients", icon: Users, notificationKey: 'none' },
   { href: "/admin/debts", label: "Dettes", icon: HandCoins, notificationKey: 'none' },
   { href: "/admin/settings", label: "Paramètres", icon: Settings, notificationKey: 'none' },
+  { href: "/admin/import-catalogue", label: "Import catalogue", icon: Package, notificationKey: 'none' },
 ];
 
 export function AdminSidebar({ isMobile = false }) {

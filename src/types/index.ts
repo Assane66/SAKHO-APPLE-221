@@ -24,6 +24,8 @@ export type Product = {
   sales?: number; // Pour le suivi des produits les plus vendus
   hasIMEI?: boolean; // Indique si ce produit peut avoir des exemplaires avec IMEI
   imei?: string; // Numéro IMEI (strictement interne, pour traçabilité)
+  condition?: 'Scellé' | 'Venant' | '2ème main'; // État affiché en badge sur la boutique
+  colors?: string[]; // Couleurs disponibles (pastilles sur la fiche)
   isVenant?: boolean; // Appareil d'origine Venant
   isSecondHand?: boolean; // Appareil d'occasion / 2ème main
   originalPrice?: number; // Prix initial avant réduction éventuelle

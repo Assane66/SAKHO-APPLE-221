@@ -6,6 +6,7 @@ import { Footer } from '@/components/layout/footer';
 import './globals.css';
 import { CartProvider } from '@/context/CartContext';
 import { WhatsAppFAB } from '@/components/whatsapp-fab';
+import { BottomNav } from '@/components/shop';
 import { ThemeProvider } from '@/components/theme-provider';
 
 const inter = Inter({
@@ -23,7 +24,7 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'Sakho Apple',
+  title: 'Sakho Apple — iPhone, Samsung et Pixel à Dakar',
   description: 'Une sélection d’iPhone fiables, disponibles au Sénégal.',
 };
 
@@ -47,6 +48,7 @@ export default function RootLayout({
                 <main className="flex-1">{children}</main>
                 <Footer />
                 <WhatsAppFAB />
+              <BottomNav />
               </div>
               <Toaster />
             </CartProvider>
