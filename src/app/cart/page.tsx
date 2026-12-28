@@ -13,11 +13,11 @@ export default function CartPage() {
     'Livraison à confirmer. Merci !'].join('\n');
   return (
     <div className="mx-auto max-w-4xl px-4 pt-6">
-      <h1 className="text-4xl font-black text-[#07271a]">Mon panier</h1>
+      <h1 className="text-4xl font-black text-[#0a4d2e]">Mon panier</h1>
       {cart.length === 0 ? (
         <div className="mt-8 rounded-[1.8rem] bg-[#e8f5ec] p-10 text-center">
           <ShoppingBag className="mx-auto h-14 w-14 text-[#087f3c]" />
-          <p className="mt-3 text-xl font-black text-[#07271a]">Votre panier est vide.</p>
+          <p className="mt-3 text-xl font-black text-[#0a4d2e]">Votre panier est vide.</p>
           <Link href="/products" className="mt-4 inline-block rounded-full bg-[#087f3c] px-6 py-3 font-black text-white">Voir les téléphones</Link>
         </div>
       ) : (
@@ -31,9 +31,9 @@ export default function CartPage() {
                     onError={e => { (e.target as HTMLImageElement).src = item.thumbnail; }} />
                 ) : <div className="h-20 w-20 shrink-0 rounded-2xl bg-white" />}
                 <div className="min-w-0 flex-1">
-                  <p className="font-black text-[#07271a]">{item.name}</p>
+                  <p className="font-black text-[#0a4d2e]">{item.name}</p>
                   <p className="text-sm font-medium text-[#46624f]">{item.storage}</p>
-                  <p className="font-black text-[#07271a]">{formatFCFA(item.price * item.quantity)}</p>
+                  <p className="font-black text-[#0a4d2e]">{formatFCFA(item.price * item.quantity)}</p>
                   <div className="mt-1 flex items-center gap-2">
                     <button aria-label="Diminuer" onClick={() => updateQuantity(item.id, item.quantity - 1)} className="rounded-full bg-white p-2.5 shadow"><Minus className="h-4 w-4" /></button>
                     <span className="font-black">{item.quantity}</span>

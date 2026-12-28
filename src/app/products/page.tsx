@@ -26,16 +26,16 @@ function Boutique() {
     return l;
   }, [CATALOG, cat, cond, sort, q, min, max]);
   const title = cat === 'tout' ? 'Tous les téléphones' : CATEGORY_LABELS[cat as CatalogProduct['category']] || 'Boutique';
-  const chip = (active: boolean) => `shrink-0 rounded-full px-4 py-2 text-sm font-bold ${active ? 'bg-[#087f3c] text-white' : 'border-2 border-[#087f3c] text-[#07271a]'}`;
+  const chip = (active: boolean) => `shrink-0 rounded-full px-4 py-2 text-sm font-bold ${active ? 'bg-[#087f3c] text-white' : 'border-2 border-[#087f3c] text-[#0a4d2e]'}`;
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6">
-      <h1 className="text-4xl font-black text-[#07271a] sm:text-5xl">{title}</h1>
+      <h1 className="text-4xl font-black text-[#0a4d2e] sm:text-5xl">{title}</h1>
       <p className="mt-1 font-bold text-[#087f3c]">{list.length} modèle{list.length > 1 ? 's' : ''}</p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <select aria-label="État" value={cond} onChange={e => setCond(e.target.value)} className="rounded-full border-2 border-[#087f3c] bg-white px-4 py-2 text-sm font-bold text-[#07271a]">
+        <select aria-label="État" value={cond} onChange={e => setCond(e.target.value)} className="rounded-full border-2 border-[#087f3c] bg-white px-4 py-2 text-sm font-bold text-[#0a4d2e]">
           <option value="tout">Filtrer : tous les états</option><option>Scellé</option><option>Venant</option>
         </select>
-        <select aria-label="Tri" value={sort} onChange={e => setSort(e.target.value)} className="rounded-full border-2 border-[#087f3c] bg-white px-4 py-2 text-sm font-bold text-[#07271a]">
+        <select aria-label="Tri" value={sort} onChange={e => setSort(e.target.value)} className="rounded-full border-2 border-[#087f3c] bg-white px-4 py-2 text-sm font-bold text-[#0a4d2e]">
           <option value="selection">Notre sélection</option>
           <option value="croissant">Prix croissant</option>
           <option value="decroissant">Prix décroissant</option>
@@ -51,7 +51,7 @@ function Boutique() {
         <p className="mt-10 text-center font-bold text-[#46624f]">Chargement des modèles…</p>
       ) : list.length === 0 ? (
         <div className="mt-10 rounded-[1.6rem] bg-[#e8f5ec] p-8 text-center">
-          <p className="font-black text-[#07271a]">Aucun modèle ne correspond.</p>
+          <p className="font-black text-[#0a4d2e]">Aucun modèle ne correspond.</p>
           <button onClick={() => { setCat('tout'); setCond('tout'); }} className="mt-3 rounded-full bg-[#087f3c] px-5 py-2.5 font-bold text-white">Effacer les filtres</button>
         </div>
       ) : (
