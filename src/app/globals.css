@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 @layer base {
+  html, body { overflow-x: clip; max-width: 100%; }
+  img, video { max-width: 100%; }
   :root {
     --font-inter: 'Inter', 'Segoe UI', sans-serif;
     --font-playfair: 'Playfair Display', Georgia, serif;

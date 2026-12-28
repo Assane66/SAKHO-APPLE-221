@@ -26,16 +26,16 @@ function Boutique() {
     return l;
   }, [CATALOG, cat, cond, sort, q, min, max]);
   const title = cat === 'tout' ? 'Tous les téléphones' : CATEGORY_LABELS[cat as CatalogProduct['category']] || 'Boutique';
-  const chip = (active: boolean) => `shrink-0 rounded-full px-4 py-2 text-sm font-bold ${active ? 'bg-[#0b7a00] text-white' : 'border-2 border-[#0b7a00] text-[#0a2e12]'}`;
+  const chip = (active: boolean) => `shrink-0 rounded-full px-4 py-2 text-sm font-bold ${active ? 'bg-[#087f3c] text-white' : 'border-2 border-[#087f3c] text-[#07271a]'}`;
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6">
-      <h1 className="text-4xl font-black text-[#0a2e12] sm:text-5xl">{title}</h1>
-      <p className="mt-1 font-bold text-[#0b7a00]">{list.length} modèle{list.length > 1 ? 's' : ''}</p>
+      <h1 className="text-4xl font-black text-[#07271a] sm:text-5xl">{title}</h1>
+      <p className="mt-1 font-bold text-[#087f3c]">{list.length} modèle{list.length > 1 ? 's' : ''}</p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <select aria-label="État" value={cond} onChange={e => setCond(e.target.value)} className="rounded-full border-2 border-[#0b7a00] bg-white px-4 py-2 text-sm font-bold text-[#0a2e12]">
+        <select aria-label="État" value={cond} onChange={e => setCond(e.target.value)} className="rounded-full border-2 border-[#087f3c] bg-white px-4 py-2 text-sm font-bold text-[#07271a]">
           <option value="tout">Filtrer : tous les états</option><option>Scellé</option><option>Venant</option>
         </select>
-        <select aria-label="Tri" value={sort} onChange={e => setSort(e.target.value)} className="rounded-full border-2 border-[#0b7a00] bg-white px-4 py-2 text-sm font-bold text-[#0a2e12]">
+        <select aria-label="Tri" value={sort} onChange={e => setSort(e.target.value)} className="rounded-full border-2 border-[#087f3c] bg-white px-4 py-2 text-sm font-bold text-[#07271a]">
           <option value="selection">Notre sélection</option>
           <option value="croissant">Prix croissant</option>
           <option value="decroissant">Prix décroissant</option>
@@ -48,11 +48,11 @@ function Boutique() {
         ))}
       </div>
       {loading ? (
-        <p className="mt-10 text-center font-bold text-[#4a5d4e]">Chargement des modèles…</p>
+        <p className="mt-10 text-center font-bold text-[#46624f]">Chargement des modèles…</p>
       ) : list.length === 0 ? (
-        <div className="mt-10 rounded-[1.6rem] bg-[#eaf6e9] p-8 text-center">
-          <p className="font-black text-[#0a2e12]">Aucun modèle ne correspond.</p>
-          <button onClick={() => { setCat('tout'); setCond('tout'); }} className="mt-3 rounded-full bg-[#0b7a00] px-5 py-2.5 font-bold text-white">Effacer les filtres</button>
+        <div className="mt-10 rounded-[1.6rem] bg-[#e8f5ec] p-8 text-center">
+          <p className="font-black text-[#07271a]">Aucun modèle ne correspond.</p>
+          <button onClick={() => { setCat('tout'); setCond('tout'); }} className="mt-3 rounded-full bg-[#087f3c] px-5 py-2.5 font-bold text-white">Effacer les filtres</button>
         </div>
       ) : (
         <>
@@ -60,7 +60,7 @@ function Boutique() {
             {list.slice(0, visible).map(p => <ProductCard key={p.slug} product={p} />)}
           </div>
           {visible < list.length && (
-            <button onClick={() => setVisible(v => v + 12)} className="mx-auto mt-6 block rounded-full bg-[#0b7a00] px-6 py-3 font-black text-white">Voir plus de modèles</button>
+            <button onClick={() => setVisible(v => v + 12)} className="mx-auto mt-6 block rounded-full bg-[#087f3c] px-6 py-3 font-black text-white">Voir plus de modèles</button>
           )}
         </>
       )}

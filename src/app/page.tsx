@@ -25,14 +25,14 @@ export default function HomePage() {
   const iphones = CATALOG.filter(p => p.category === 'iphone').slice(0, 8);
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <section className="mt-3 overflow-hidden rounded-[2rem] bg-[#0b7a00] p-6 text-white sm:p-10">
+      <section className="mt-3 overflow-hidden rounded-[2rem] bg-[#087f3c] p-6 text-white sm:p-10">
         <div className="grid items-center gap-6 md:grid-cols-2">
           <div>
             <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold">Boutique à la Médina, Dakar</span>
             <h1 className="mt-4 text-4xl font-black leading-[1.02] sm:text-6xl">Votre prochain téléphone est ici.</h1>
             <p className="mt-3 max-w-md font-medium text-white/90">iPhone, Samsung et Pixel, scellés ou venant, vérifiés en boutique. Payez à la livraison, à Dakar et dans les régions.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/products" className="rounded-full bg-white px-6 py-3 font-black text-[#0a2e12]">Voir les téléphones</Link>
+              <Link href="/products" className="rounded-full bg-white px-6 py-3 font-black text-[#07271a]">Voir les téléphones</Link>
               <Link href="/exchange" className="rounded-full border-2 border-white px-6 py-3 font-black text-white">Échanger le mien</Link>
             </div>
           </div>
@@ -53,73 +53,73 @@ export default function HomePage() {
           [ShieldCheck, 'Garantie 1 mois', 'Facture à chaque achat'],
           [MessageCircle, 'Réponse WhatsApp', '78 139 58 93'],
         ] as const).map(([Icon, t, s]) => (
-          <div key={t} className="rounded-[1.4rem] bg-[#eaf6e9] p-4">
-            <Icon className="h-6 w-6 text-[#0b7a00]" />
-            <p className="mt-2 font-black text-[#0a2e12]">{t}</p>
-            <p className="text-sm font-medium text-[#4a5d4e]">{s}</p>
+          <div key={t} className="rounded-[1.4rem] bg-[#e8f5ec] p-4">
+            <Icon className="h-6 w-6 text-[#087f3c]" />
+            <p className="mt-2 font-black text-[#07271a]">{t}</p>
+            <p className="text-sm font-medium text-[#46624f]">{s}</p>
           </div>
         ))}
       </section>
       <section className="mt-10">
-        <h2 className="text-3xl font-black text-[#0a2e12] sm:text-4xl">Nos rayons</h2>
+        <h2 className="text-3xl font-black text-[#07271a] sm:text-4xl">Nos rayons</h2>
         <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {(Object.keys(CATEGORY_LABELS) as (keyof typeof CATEGORY_LABELS)[]).map(cat => (
-            <Link key={cat} href={`/products?cat=${cat}`} className="rounded-[1.6rem] bg-[#eaf6e9] p-4">
+            <Link key={cat} href={`/products?cat=${cat}`} className="rounded-[1.6rem] bg-[#e8f5ec] p-4">
               <ProductImage product={CATALOG.find(p => p.category === cat) || { name: CATEGORY_LABELS[cat], slug: cat, category: cat, condition: 'Scellé', variants: [{ label: 'Standard', price: 1 }], image: '', stockNote: '' }} className="mx-auto h-28 w-full" />
-              <p className="mt-2 font-black text-[#0a2e12]">{CATEGORY_LABELS[cat]}</p>
-              <p className="text-sm font-medium text-[#4a5d4e]">{CATALOG.filter(p => p.category === cat).length} modèles</p>
+              <p className="mt-2 font-black text-[#07271a]">{CATEGORY_LABELS[cat]}</p>
+              <p className="text-sm font-medium text-[#46624f]">{CATALOG.filter(p => p.category === cat).length} modèles</p>
             </Link>
           ))}
         </div>
       </section>
       <section className="mt-10">
         <div className="flex items-end justify-between gap-3">
-          <h2 className="text-3xl font-black text-[#0a2e12] sm:text-4xl">Nos iPhone.</h2>
-          <Link href="/products?cat=iphone" className="shrink-0 rounded-full bg-[#0b7a00] px-4 py-2 text-sm font-bold text-white">Tout voir</Link>
+          <h2 className="text-3xl font-black text-[#07271a] sm:text-4xl">Nos iPhone.</h2>
+          <Link href="/products?cat=iphone" className="shrink-0 rounded-full bg-[#087f3c] px-4 py-2 text-sm font-bold text-white">Tout voir</Link>
         </div>
         <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
           {iphones.map(p => <ProductCard key={p.slug} product={p} />)}
         </div>
       </section>
-      <section className="mt-10 rounded-[2rem] bg-[#0a2e12] p-6 text-white sm:p-10">
-        <Repeat className="h-8 w-8 text-[#ffd400]" />
+      <section className="mt-10 rounded-[2rem] bg-[#07271a] p-6 text-white sm:p-10">
+        <Repeat className="h-8 w-8 text-[#f5b301]" />
         <h2 className="mt-3 text-3xl font-black sm:text-4xl">Votre téléphone vaut de l’argent.</h2>
         <p className="mt-2 max-w-lg font-medium text-white/85">Estimez la reprise de votre ancien téléphone et payez seulement la différence pour le nouveau.</p>
-        <Link href="/exchange" className="mt-5 inline-block rounded-full bg-[#ffd400] px-6 py-3 font-black text-[#0a2e12]">Estimer mon téléphone</Link>
+        <Link href="/exchange" className="mt-5 inline-block rounded-full bg-[#f5b301] px-6 py-3 font-black text-[#07271a]">Estimer mon téléphone</Link>
       </section>
       <section className="mt-10">
-        <h2 className="text-3xl font-black text-[#0a2e12] sm:text-4xl">Par budget.</h2>
+        <h2 className="text-3xl font-black text-[#07271a] sm:text-4xl">Par budget.</h2>
         <div className="mt-4 flex flex-wrap gap-2">
-          {budgets.map(b => <Link key={b.label} href={b.href} className="rounded-full border-2 border-[#0b7a00] px-5 py-2.5 font-bold text-[#0a2e12] hover:bg-[#eaf6e9]">{b.label}</Link>)}
+          {budgets.map(b => <Link key={b.label} href={b.href} className="rounded-full border-2 border-[#087f3c] px-5 py-2.5 font-bold text-[#07271a] hover:bg-[#e8f5ec]">{b.label}</Link>)}
         </div>
       </section>
       <section id="infos" className="mt-10 scroll-mt-40">
-        <h2 className="text-3xl font-black text-[#0a2e12] sm:text-4xl">Comment ça marche</h2>
+        <h2 className="text-3xl font-black text-[#07271a] sm:text-4xl">Comment ça marche</h2>
         <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {['Choisissez votre téléphone et sa capacité.', 'Commandez sur WhatsApp, on confirme ensemble.', 'Payez à la livraison : Wave, Orange Money ou espèces.', 'Recevez votre facture et la garantie 1 mois.'].map((s, i) => (
-            <li key={s} className="rounded-[1.4rem] bg-[#eaf6e9] p-4">
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#0b7a00] font-black text-white">{i + 1}</span>
-              <p className="mt-2 font-bold text-[#0a2e12]">{s}</p>
+            <li key={s} className="rounded-[1.4rem] bg-[#e8f5ec] p-4">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#087f3c] font-black text-white">{i + 1}</span>
+              <p className="mt-2 font-bold text-[#07271a]">{s}</p>
             </li>
           ))}
         </ol>
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {[['Fatou, Médina', 'iPhone reçu le jour même, payé à la livraison.'], ['Moussa, Rufisque', 'Mon ancien téléphone a été repris, j’ai payé la différence.'], ['Aïcha, Parcelles', 'Téléphone vérifié devant moi en boutique, avec facture.']].map(([n, t]) => (
-            <figure key={n} className="rounded-[1.4rem] border border-[#d9e8d7] bg-white p-4">
-              <BadgeCheck className="h-5 w-5 text-[#0b7a00]" />
-              <blockquote className="mt-2 font-medium text-[#0a2e12]">« {t} »</blockquote>
-              <figcaption className="mt-1 text-sm font-bold text-[#4a5d4e]">{n}</figcaption>
+            <figure key={n} className="rounded-[1.4rem] border border-[#cfe6d6] bg-white p-4">
+              <BadgeCheck className="h-5 w-5 text-[#087f3c]" />
+              <blockquote className="mt-2 font-medium text-[#07271a]">« {t} »</blockquote>
+              <figcaption className="mt-1 text-sm font-bold text-[#46624f]">{n}</figcaption>
             </figure>
           ))}
         </div>
       </section>
       <section className="mt-10">
-        <h2 className="text-3xl font-black text-[#0a2e12] sm:text-4xl">Questions fréquentes</h2>
+        <h2 className="text-3xl font-black text-[#07271a] sm:text-4xl">Questions fréquentes</h2>
         <div className="mt-4 space-y-2">
           {faq.map(([q, a]) => (
-            <details key={q} className="rounded-[1.2rem] bg-[#eaf6e9] px-5 py-4">
-              <summary className="cursor-pointer font-black text-[#0a2e12]">{q}</summary>
-              <p className="mt-2 font-medium text-[#4a5d4e]">{a}</p>
+            <details key={q} className="rounded-[1.2rem] bg-[#e8f5ec] px-5 py-4">
+              <summary className="cursor-pointer font-black text-[#07271a]">{q}</summary>
+              <p className="mt-2 font-medium text-[#46624f]">{a}</p>
             </details>
           ))}
         </div>
