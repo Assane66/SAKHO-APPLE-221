@@ -18,10 +18,11 @@ export default function ImportCataloguePage() {
   const [log, setLog] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [deactivateOld, setDeactivateOld] = useState(false);
+  const [confirming, setConfirming] = useState<null | 'import' | 'rollback'>(null);
   const say = (m: string) => setLog(l => [...l, m]);
 
   async function runImport() {
-    if (!window.confirm(`Importer/mettre à jour les ${CATALOG.length} produits du nouveau catalogue ?`)) return;
+    setConfirming(null);
     setBusy(true); setLog([]);
     try {
       for (const [index, p] of CATALOG.entries()) {
@@ -54,7 +55,7 @@ export default function ImportCataloguePage() {
   }
 
   async function rollback() {
-    if (!window.confirm("Annuler l'import ? Seuls les produits de ce lot seront supprimés.")) return;
+    setConfirming(null);
     setBusy(true);
     try {
       const snap = await getDocs(query(collection(db, 'products'), where('importBatch', '==', BATCH)));
@@ -78,10 +79,26 @@ export default function ImportCataloguePage() {
             <input type="checkbox" checked={deactivateOld} onChange={e => setDeactivateOld(e.target.checked)} />
             Désactiver aussi les anciens produits (sans les supprimer)
           </label>
-          <div className="flex flex-wrap gap-2">
-            <Button onClick={runImport} disabled={busy}>Importer / mettre à jour</Button>
-            <Button variant="destructive" onClick={rollback} disabled={busy}>Annuler l’import</Button>
-          </div>
+          {confirming ? (
+            <div className="space-y-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950">
+              <p className="font-semibold">
+                {confirming === 'import'
+                  ? `Importer les ${CATALOG.length} produits du nouveau catalogue${deactivateOld ? ' et désactiver les anciens produits' : ''} ?`
+                  : "Annuler l'import ? Seuls les produits de ce lot seront supprimés."}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button onClick={confirming === 'import' ? runImport : rollback} disabled={busy}>
+                  Oui, confirmer
+                </Button>
+                <Button variant="outline" onClick={() => setConfirming(null)} disabled={busy}>Non, revenir</Button>
+              </div>
+            </div>
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              <Button onClick={() => setConfirming('import')} disabled={busy}>Importer / mettre à jour</Button>
+              <Button variant="destructive" onClick={() => setConfirming('rollback')} disabled={busy}>Annuler l’import</Button>
+            </div>
+          )}
           {log.length > 0 && <pre className="max-h-80 overflow-auto whitespace-pre-wrap rounded-xl bg-muted p-3 text-xs">{log.join('\n')}</pre>}
         </CardContent>
       </Card>
