@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { BadgeCheck, Banknote, MessageCircle, Repeat, ShieldCheck, Truck } from 'lucide-react';
 import { CATEGORY_LABELS, formatFCFA, minPrice } from '@/lib/catalog-voulani';
 import { useCatalog } from '@/lib/use-catalog';
-import { ProductCard, ProductImage } from '@/components/shop';
+import { AnimatedStars, ProductCard, ProductImage } from '@/components/shop';
 
 const budgets = [
   { label: 'Moins de 150 000 FCFA', href: '/products?max=150000' },
@@ -114,7 +114,7 @@ export default function HomePage() {
         <div className="mt-4 grid gap-3 sm:grid-cols-3">
           {[['Fatou, Médina', 'iPhone reçu le jour même, payé à la livraison.'], ['Moussa, Rufisque', 'Mon ancien téléphone a été repris, j’ai payé la différence.'], ['Aïcha, Parcelles', 'Téléphone vérifié devant moi en boutique, avec facture.']].map(([n, t]) => (
             <figure key={n} className="rounded-[1.4rem] border border-[#cfe6d6] bg-white p-4">
-              <BadgeCheck className="h-5 w-5 text-[#087f3c]" />
+              <span className="flex items-center justify-between"><AnimatedStars /><BadgeCheck className="h-5 w-5 text-[#087f3c]" /></span>
               <blockquote className="mt-2 font-medium text-[#0a4d2e]">« {t} »</blockquote>
               <figcaption className="mt-1 text-sm font-bold text-[#46624f]">{n}</figcaption>
             </figure>

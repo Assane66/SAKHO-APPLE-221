@@ -643,3 +643,13 @@
   -webkit-backdrop-filter: blur(24px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
+
+@keyframes heartbeat { 0%{transform:scale(1)} 30%{transform:scale(1.45)} 55%{transform:scale(0.9)} 75%{transform:scale(1.2)} 100%{transform:scale(1)} }
+@keyframes badgepop { 0%{transform:scale(1)} 40%{transform:scale(1.55)} 70%{transform:scale(0.85)} 100%{transform:scale(1)} }
+@keyframes starfill { 0%{transform:scale(0.4) rotate(-25deg);opacity:0.2} 60%{transform:scale(1.35) rotate(8deg);opacity:1} 100%{transform:scale(1) rotate(0);opacity:1} }
+.animate-heartbeat { animation: heartbeat 0.55s cubic-bezier(.22,.9,.3,1) both; }
+.animate-badgepop { animation: badgepop 0.5s cubic-bezier(.22,.9,.3,1) both; }
+.animate-starfill { animation: starfill 0.5s cubic-bezier(.22,.9,.3,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-heartbeat, .animate-badgepop, .animate-starfill { animation: none; }
+}

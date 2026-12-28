@@ -7,6 +7,7 @@ import './globals.css';
 import { CartProvider } from '@/context/CartContext';
 import { WhatsAppFAB } from '@/components/whatsapp-fab';
 import { BottomNav } from '@/components/shop';
+import { CartDrawer } from '@/components/cart-drawer';
 import { ThemeProvider } from '@/components/theme-provider';
 
 const inter = Inter({
@@ -50,6 +51,7 @@ export default function RootLayout({
                 <Footer />
                 <WhatsAppFAB />
               <BottomNav />
+              <CartDrawer />
               </div>
               <Toaster />
             </CartProvider>

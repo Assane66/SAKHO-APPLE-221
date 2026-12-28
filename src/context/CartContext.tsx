@@ -22,12 +22,19 @@ interface CartContextType {
   updateQuantity: (itemId: string, quantity: number) => void;
   clearCart: () => void;
   cartTotal: number;
+  drawerOpen: boolean;
+  openDrawer: () => void;
+  closeDrawer: () => void;
+  badgePulse: number;
+  addWithFeedback: (item: CartItem, source?: HTMLElement | null) => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [badgePulse, setBadgePulse] = useState(0);
 
   // Load cart from localStorage on initial render
   useEffect(() => {
@@ -92,8 +99,45 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
 
   const cartTotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
 
+  const openDrawer = () => setDrawerOpen(true);
+  const closeDrawer = () => setDrawerOpen(false);
+
+  // Ajout avec envol de la photo vers le panier, rebond du badge, puis panneau latéral.
+  const addWithFeedback = (item: CartItem, source?: HTMLElement | null) => {
+    addToCart(item);
+    const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const target = typeof document !== 'undefined'
+      ? Array.from(document.querySelectorAll<HTMLElement>('[data-cart-target]')).reverse().find(el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; })
+      : null;
+    if (reduced || !source || !target || !item.thumbnail) {
+      setBadgePulse(p => p + 1);
+      setDrawerOpen(true);
+      return;
+    }
+    const from = source.getBoundingClientRect();
+    const to = target.getBoundingClientRect();
+    const img = document.createElement('img');
+    img.src = item.thumbnail;
+    img.alt = '';
+    img.style.cssText = `position:fixed;z-index:90;pointer-events:none;object-fit:contain;border-radius:1rem;left:${from.left}px;top:${from.top}px;width:${from.width}px;height:${from.height}px;filter:drop-shadow(0 12px 20px rgba(8,127,60,.35));`;
+    document.body.appendChild(img);
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    const anim = img.animate([
+      { transform: 'translate(0,0) scale(1)', opacity: 1 },
+      { transform: `translate(${dx * 0.55}px,${dy * 0.55 - 70}px) scale(0.55)`, opacity: 0.95, offset: 0.55 },
+      { transform: `translate(${dx}px,${dy}px) scale(0.12)`, opacity: 0.35 },
+    ], { duration: 680, easing: 'cubic-bezier(.22,.9,.3,1)' });
+    anim.onfinish = () => {
+      img.remove();
+      setBadgePulse(p => p + 1);
+      setDrawerOpen(true);
+    };
+    anim.oncancel = () => img.remove();
+  };
+
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart, cartTotal }}>
+    <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart, cartTotal, drawerOpen, openDrawer, closeDrawer, badgePulse, addWithFeedback }}>
       {children}
     </CartContext.Provider>
   );

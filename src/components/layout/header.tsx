@@ -17,7 +17,7 @@ const RAYONS = [
 
 export function Header() {
   const router = useRouter();
-  const { cart } = useCart();
+  const { cart, badgePulse } = useCart();
   const [q, setQ] = useState('');
   const count = cart.reduce((s, i) => s + i.quantity, 0);
   return (
@@ -28,10 +28,10 @@ export function Header() {
             <img src="/logo-sakho-apple.png" alt="Logo Sakho Apple" className="h-11 w-11 shrink-0 rounded-full border border-[#cfe6d6] bg-white object-cover" />
             <span className="text-lg font-black leading-none text-[#0a4d2e]">Sakho<br />Apple</span>
           </Link>
-          <Link href="/cart" aria-label="Panier" className="relative flex items-center gap-2 rounded-full bg-[#e8f5ec] px-4 py-2.5 font-bold text-[#0a4d2e]">
+          <Link href="/cart" aria-label="Panier" data-cart-target className="relative flex items-center gap-2 rounded-full bg-[#e8f5ec] px-4 py-2.5 font-bold text-[#0a4d2e]">
             <ShoppingBag className="h-5 w-5" />
             <span className="hidden sm:inline">Panier</span>
-            {count > 0 && <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#087f3c] px-1 text-xs font-black text-white">{count}</span>}
+            {count > 0 && <span key={badgePulse} className={`flex h-5 min-w-5 items-center justify-center rounded-full bg-[#087f3c] px-1 text-xs font-black text-white ${badgePulse ? 'animate-badgepop' : ''}`}>{count}</span>}
           </Link>
         </div>
         <form className="mt-2 flex items-center gap-2 rounded-full bg-[#eef7f0] px-4 py-2.5 sm:mt-3 sm:py-3"

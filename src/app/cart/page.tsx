@@ -6,7 +6,7 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { useCart } from '@/context/CartContext';
 import { WHATSAPP_NUMBER, formatFCFA } from '@/lib/catalog-voulani';
-import { transparentUrl } from '@/components/shop';
+import { DeliveryDateLine, transparentUrl } from '@/components/shop';
 
 const inputCls = 'w-full rounded-2xl border-2 border-[#b9dcc4] bg-white px-4 py-3.5 text-base font-semibold text-[#0a4d2e] outline-none placeholder:font-medium placeholder:text-[#7a9482] focus:border-[#087f3c]';
 
@@ -152,7 +152,7 @@ export default function CartPage() {
 
           <div className="mt-4 rounded-[1.5rem] border border-[#cfe6d6] bg-white p-5">
             <div className="flex justify-between text-lg font-black text-[#0a4d2e]"><span>Sous-total</span><span>{formatFCFA(cartTotal)}</span></div>
-            <p className="mt-1 text-sm font-medium text-[#46624f]">{method === 'delivery' ? 'Frais de livraison confirmés sur WhatsApp.' : 'Récupération à la boutique : aucun frais.'} Paiement à la livraison : Wave, Orange Money ou espèces.</p>
+            <p className="mt-1 text-sm font-medium text-[#46624f]">{method === 'delivery' ? <>Frais de livraison confirmés sur WhatsApp. <DeliveryDateLine /></> : 'Récupération à la boutique : aucun frais.'} Paiement à la livraison : Wave, Orange Money ou espèces.</p>
             {saveFailed && (
               <div className="mt-4 rounded-2xl border-2 border-red-200 bg-red-50 p-4">
                 <p className="font-bold text-red-700">La commande n'a pas pu être enregistrée (connexion ?). Elle n'est pas perdue : envoyez-la nous directement sur WhatsApp avec le bouton ci-dessous.</p>
