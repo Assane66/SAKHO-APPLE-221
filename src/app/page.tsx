@@ -104,7 +104,7 @@ export default function HomePage() {
       <section id="infos" className="mt-10 scroll-mt-40">
         <h2 className="text-3xl font-black text-[#0a4d2e] sm:text-4xl">Comment ça marche</h2>
         <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {['Choisissez votre téléphone et sa capacité.', 'Commandez sur WhatsApp, on confirme ensemble.', 'Payez à la livraison : Wave, Orange Money ou espèces.', 'Recevez votre facture et la garantie 1 mois.'].map((s, i) => (
+          {['Choisissez votre téléphone et sa capacité.', 'Passez votre commande et remplissez vos informations, on confirme ensemble sur WhatsApp.', 'Payez à la livraison : Wave, Orange Money ou espèces.', 'Recevez votre facture et la garantie 1 mois.'].map((s, i) => (
             <li key={s} className="rounded-[1.4rem] bg-[#e8f5ec] p-4">
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#087f3c] font-black text-white">{i + 1}</span>
               <p className="mt-2 font-bold text-[#0a4d2e]">{s}</p>
