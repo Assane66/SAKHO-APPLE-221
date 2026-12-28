@@ -20,6 +20,7 @@ export default function CartPage() {
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [saveFailed, setSaveFailed] = useState(false);
+  const [doneUrl, setDoneUrl] = useState('');
 
   const whatsappMessage = () => [
     'Bonjour Sakho Apple ! Je viens de commander sur le site :',
@@ -64,6 +65,7 @@ export default function CartPage() {
       return;
     }
     const url = whatsappUrl();
+    setDoneUrl(url);
     setDone(true);
     setSending(false);
     clearCart();
@@ -76,7 +78,8 @@ export default function CartPage() {
         <CheckCircle2 className="mx-auto h-16 w-16 text-[#087f3c]" />
         <p className="mt-3 text-2xl font-black text-[#0a4d2e]">Commande reçue, merci !</p>
         <p className="mt-2 font-medium text-[#46624f]">Votre commande est enregistrée chez Sakho Apple. WhatsApp s'est ouvert : appuyez sur « Envoyer » pour nous prévenir tout de suite. Paiement à la livraison : Wave, Orange Money ou espèces.</p>
-        <Link href="/products" className="mt-5 inline-block rounded-full bg-[#087f3c] px-6 py-3 font-black text-white">Continuer mes achats</Link>
+        {doneUrl && <a href={doneUrl} target="_blank" rel="noopener noreferrer" className="mt-5 block rounded-full bg-[#087f3c] px-6 py-4 text-lg font-black text-white">Envoyer ma commande sur WhatsApp</a>}
+        <Link href="/products" className="mt-3 inline-block rounded-full bg-white px-6 py-3 font-black text-[#087f3c] ring-2 ring-[#087f3c]">Continuer mes achats</Link>
       </div>
     </div>
   );
