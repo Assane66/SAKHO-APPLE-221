@@ -600,7 +600,7 @@ export const CATALOG: CatalogProduct[] = [
         "price": 670000
       }
     ],
-    "image": "",
+    "image": "https://res.cloudinary.com/dm6yuokre/image/upload/v1798492118/01-galaxy-s26-ultra_c2aybd.png",
     "stockNote": "En stock"
   },
   {
@@ -614,7 +614,7 @@ export const CATALOG: CatalogProduct[] = [
         "price": 750000
       }
     ],
-    "image": "",
+    "image": "https://res.cloudinary.com/dm6yuokre/image/upload/v1798492119/02-galaxy-z-fold-7_qkhky6.jpg",
     "stockNote": "En stock"
   },
   {
@@ -628,7 +628,7 @@ export const CATALOG: CatalogProduct[] = [
         "price": 300000
       }
     ],
-    "image": "",
+    "image": "https://res.cloudinary.com/dm6yuokre/image/upload/v1798492120/03-galaxy-z-fold-4_dpgton.jpg",
     "stockNote": "En stock"
   },
   {
@@ -642,7 +642,7 @@ export const CATALOG: CatalogProduct[] = [
         "price": 550000
       }
     ],
-    "image": "",
+    "image": "https://res.cloudinary.com/dm6yuokre/image/upload/v1798492122/04-galaxy-s25-ultra_ouqqfk.png",
     "stockNote": "En stock"
   },
   {
@@ -664,7 +664,7 @@ export const CATALOG: CatalogProduct[] = [
         "price": 285000
       }
     ],
-    "image": "",
+    "image": "https://res.cloudinary.com/dm6yuokre/image/upload/v1798492124/05-galaxy-s22-ultra_d0u99t.png",
     "stockNote": "En stock"
   },
   {
@@ -678,7 +678,7 @@ export const CATALOG: CatalogProduct[] = [
         "price": 450000
       }
     ],
-    "image": "",
+    "image": "https://res.cloudinary.com/dm6yuokre/image/upload/v1798492125/06-pixel-10-pro_pyjsid.png",
     "stockNote": "Plus que 2"
   },
   {
@@ -692,7 +692,7 @@ export const CATALOG: CatalogProduct[] = [
         "price": 120000
       }
     ],
-    "image": "",
+    "image": "https://res.cloudinary.com/dm6yuokre/image/upload/v1798492127/07-airpods-pro-2_uhfwlt.jpg",
     "stockNote": "En stock"
   },
   {
@@ -706,7 +706,7 @@ export const CATALOG: CatalogProduct[] = [
         "price": 85000
       }
     ],
-    "image": "",
+    "image": "https://res.cloudinary.com/dm6yuokre/image/upload/v1798492128/08-airpods-4_uyywcm.jpg",
     "stockNote": "En stock"
   },
   {
@@ -724,7 +724,7 @@ export const CATALOG: CatalogProduct[] = [
         "price": 125000
       }
     ],
-    "image": "",
+    "image": "https://res.cloudinary.com/dm6yuokre/image/upload/v1798492129/09-apple-watch-series-8_zzdjc6.jpg",
     "stockNote": "Plus que 2"
   }
 ];
