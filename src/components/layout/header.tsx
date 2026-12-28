@@ -25,7 +25,7 @@ export function Header() {
       <div className="mx-auto max-w-6xl px-4 pt-2 sm:pt-3">
         <div className="flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-2xl bg-[#087f3c] text-base font-black text-white">SA</span>
+            <img src="/logo-sakho-apple.png" alt="Logo Sakho Apple" className="h-11 w-11 shrink-0 rounded-full border border-[#cfe6d6] bg-white object-cover" />
             <span className="text-lg font-black leading-none text-[#0a4d2e]">Sakho<br />Apple</span>
           </Link>
           <Link href="/cart" aria-label="Panier" className="relative flex items-center gap-2 rounded-full bg-[#e8f5ec] px-4 py-2.5 font-bold text-[#0a4d2e]">

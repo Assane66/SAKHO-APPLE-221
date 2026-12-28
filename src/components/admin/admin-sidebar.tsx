@@ -31,7 +31,7 @@ export function AdminSidebar({ isMobile = false }) {
     <aside className={cn("fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r bg-background md:flex", { "flex z-50": isMobile })}>
       <div className="flex h-16 items-center border-b px-6">
         <Link href="/" className="flex items-center gap-2 text-lg font-black text-[#0a4d2e]">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#087f3c] text-sm font-black text-white">SA</span>
+          <img src="/logo-sakho-apple.png" alt="Logo Sakho Apple" className="h-10 w-10 shrink-0 rounded-full border border-[#cfe6d6] bg-white object-cover" />
           Sakho Apple
         </Link>
       </div>

@@ -7,7 +7,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#087f3c] text-base font-black text-white">SA</span>
+            <img src="/logo-sakho-apple.png" alt="Logo Sakho Apple" className="h-11 w-11 shrink-0 rounded-full border border-[#cfe6d6] bg-white object-cover" />
             <span className="text-lg font-black leading-none text-[#0a4d2e]">Sakho<br />Apple</span>
           </div>
           <p className="mt-3 text-sm font-medium text-[#46624f]">Boutique de téléphones à la Médina, Dakar. Paiement à la livraison : Wave, Orange Money ou espèces. Facture à chaque achat.</p>

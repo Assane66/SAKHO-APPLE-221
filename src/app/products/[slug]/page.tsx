@@ -74,7 +74,7 @@ export default function ProductPage() {
           </div>
 
           <div className="fixed inset-x-0 bottom-[4.75rem] z-40 flex gap-2 px-4 md:static md:mt-6 md:px-0">
-            <a href={wa} target="_blank" rel="noopener noreferrer" className="flex-1 rounded-full bg-[#087f3c] py-3.5 text-center font-black text-white shadow-lg">Commander</a>
+            <button onClick={() => { add(); router.push('/cart'); }} disabled={!v.price} className="flex-1 rounded-full bg-[#087f3c] py-3.5 text-center font-black text-white shadow-lg disabled:opacity-40">Commander</button>
             <button onClick={() => { add(); router.push('/cart'); }} disabled={!v.price} className="flex-1 rounded-full border-2 border-[#087f3c] bg-white py-3.5 font-black text-[#0a4d2e] shadow-lg disabled:opacity-40">Ajouter au panier</button>
           </div>
         </div>
