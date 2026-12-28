@@ -24,14 +24,15 @@ export default function ImportCataloguePage() {
     if (!window.confirm(`Importer/mettre à jour les ${CATALOG.length} produits du nouveau catalogue ?`)) return;
     setBusy(true); setLog([]);
     try {
-      for (const p of CATALOG) {
+      for (const [index, p] of CATALOG.entries()) {
         await setDoc(doc(db, 'products', p.slug), {
           name: p.name, slug: p.slug, status: 'active',
           categoryId: p.category, categoryName: CATEGORY_LABELS[p.category],
           thumbnail: p.image, keywords: [p.name.toLowerCase(), p.category],
           batteryHealth: p.condition === 'Scellé' ? '100%' : '90-100%',
           condition: p.condition, colors: ['Noir', 'Blanc', 'Bleu', 'Vert'],
-          variants: p.variants.filter(v => v.price).map(v => ({ storage: v.label, price: v.price })),
+          variants: p.variants.map(v => ({ storage: v.label, price: v.price })),
+          stockNote: p.stockNote, sortOrder: index,
           hasIMEI: false, isFeatured: false, isFlashSale: false,
           importBatch: BATCH, updatedAt: serverTimestamp(),
         }, { merge: true });

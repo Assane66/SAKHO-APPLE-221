@@ -1,7 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { BadgeCheck, Banknote, MessageCircle, Repeat, ShieldCheck, Truck } from 'lucide-react';
-import { CATALOG, CATEGORY_LABELS } from '@/lib/catalog-voulani';
+import { CATEGORY_LABELS, formatFCFA, minPrice } from '@/lib/catalog-voulani';
+import { useCatalog } from '@/lib/use-catalog';
 import { ProductCard, ProductImage } from '@/components/shop';
 
 const budgets = [
@@ -19,13 +20,11 @@ const faq = [
 ];
 
 export default function HomePage() {
+  const { products: CATALOG, loading } = useCatalog();
   const hero = CATALOG[0];
   const iphones = CATALOG.filter(p => p.category === 'iphone').slice(0, 8);
   return (
     <div className="mx-auto max-w-6xl px-4">
-      <p className="mt-3 rounded-full bg-[#fff3b0] px-4 py-2 text-center text-xs font-bold text-[#0a2e12]">
-        Aperçu de la refonte — catalogue de démonstration, prix à valider avant mise en ligne.
-      </p>
       <section className="mt-3 overflow-hidden rounded-[2rem] bg-[#0b7a00] p-6 text-white sm:p-10">
         <div className="grid items-center gap-6 md:grid-cols-2">
           <div>
@@ -37,10 +36,14 @@ export default function HomePage() {
               <Link href="/exchange" className="rounded-full border-2 border-white px-6 py-3 font-black text-white">Échanger le mien</Link>
             </div>
           </div>
+          {hero ? (
           <Link href={`/products/${hero.slug}`} className="rounded-[1.6rem] bg-white/10 p-4">
             <ProductImage product={hero} className="mx-auto h-64 w-full sm:h-80" />
-            <p className="mt-2 text-center font-black">{hero.name} · dès 920 000 FCFA</p>
+            <p className="mt-2 text-center font-black">{hero.name} · dès {formatFCFA(minPrice(hero))}</p>
           </Link>
+          ) : (
+          <div className="rounded-[1.6rem] bg-white/10 p-4 text-center font-bold">{loading ? 'Chargement des téléphones…' : 'Catalogue bientôt disponible.'}</div>
+          )}
         </div>
       </section>
       <section className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -62,7 +65,7 @@ export default function HomePage() {
         <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {(Object.keys(CATEGORY_LABELS) as (keyof typeof CATEGORY_LABELS)[]).map(cat => (
             <Link key={cat} href={`/products?cat=${cat}`} className="rounded-[1.6rem] bg-[#eaf6e9] p-4">
-              <ProductImage product={CATALOG.find(p => p.category === cat)!} className="mx-auto h-28 w-full" />
+              <ProductImage product={CATALOG.find(p => p.category === cat) || { name: CATEGORY_LABELS[cat], slug: cat, category: cat, condition: 'Scellé', variants: [{ label: 'Standard', price: 1 }], image: '', stockNote: '' }} className="mx-auto h-28 w-full" />
               <p className="mt-2 font-black text-[#0a2e12]">{CATEGORY_LABELS[cat]}</p>
               <p className="text-sm font-medium text-[#4a5d4e]">{CATALOG.filter(p => p.category === cat).length} modèles</p>
             </Link>

@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { notFound, useParams, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Heart, ShieldCheck, Truck } from 'lucide-react';
-import { CATALOG, CATEGORY_LABELS, WHATSAPP_NUMBER, formatFCFA } from '@/lib/catalog-voulani';
+import { CATEGORY_LABELS, WHATSAPP_NUMBER, formatFCFA } from '@/lib/catalog-voulani';
+import { useCatalog } from '@/lib/use-catalog';
 import { ProductCard, ProductImage } from '@/components/shop';
 import { useCart } from '@/context/CartContext';
 
@@ -16,10 +17,12 @@ export default function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
   const { addToCart } = useCart();
+  const { products: CATALOG, loading } = useCatalog();
   const product = CATALOG.find(p => p.slug === slug);
   const [variant, setVariant] = useState(0);
   const [color, setColor] = useState(COLORS[0]);
   const [fav, setFav] = useState(false);
+  if (loading) return <p className="mx-auto max-w-6xl px-4 pt-10 text-center font-bold text-[#4a5d4e]">Chargement du produit…</p>;
   if (!product) notFound();
   const v = product.variants[variant];
   const add = () => {

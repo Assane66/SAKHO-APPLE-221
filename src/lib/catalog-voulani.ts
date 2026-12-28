@@ -1,6 +1,6 @@
-// Catalogue de démonstration de la refonte (aperçu uniquement).
-// Prix relevés le 28/12/2026, à valider par Lélé avant import en production.
-// Aucune écriture n'est faite en base depuis ce fichier.
+// Catalogue de référence de la refonte, validé par Lélé le 28/12/2026.
+// Sert uniquement de source à l'outil d'import admin ; la boutique publique
+// lit les produits actifs directement dans Firestore (voir use-catalog.ts).
 export type Condition = 'Scellé' | 'Venant' | '2ème main';
 export interface CatalogVariant { label: string; price: number | null; }
 export interface CatalogProduct {

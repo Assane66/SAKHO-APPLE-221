@@ -1,10 +1,12 @@
 'use client';
 import { Suspense, useMemo, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { CATALOG, CATEGORY_LABELS, CatalogProduct, minPrice } from '@/lib/catalog-voulani';
+import { CATEGORY_LABELS, CatalogProduct, minPrice } from '@/lib/catalog-voulani';
+import { useCatalog } from '@/lib/use-catalog';
 import { ProductCard } from '@/components/shop';
 
 function Boutique() {
+  const { products: CATALOG, loading } = useCatalog();
   const params = useSearchParams();
   const [cat, setCat] = useState(params.get('cat') || 'tout');
   const [cond, setCond] = useState('tout');
@@ -22,14 +24,13 @@ function Boutique() {
     if (sort === 'croissant') l = [...l].sort((a, b) => minPrice(a) - minPrice(b));
     if (sort === 'decroissant') l = [...l].sort((a, b) => minPrice(b) - minPrice(a));
     return l;
-  }, [cat, cond, sort, q, min, max]);
+  }, [CATALOG, cat, cond, sort, q, min, max]);
   const title = cat === 'tout' ? 'Tous les téléphones' : CATEGORY_LABELS[cat as CatalogProduct['category']] || 'Boutique';
   const chip = (active: boolean) => `shrink-0 rounded-full px-4 py-2 text-sm font-bold ${active ? 'bg-[#0b7a00] text-white' : 'border-2 border-[#0b7a00] text-[#0a2e12]'}`;
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6">
       <h1 className="text-4xl font-black text-[#0a2e12] sm:text-5xl">{title}</h1>
       <p className="mt-1 font-bold text-[#0b7a00]">{list.length} modèle{list.length > 1 ? 's' : ''}</p>
-      <p className="mt-2 text-xs font-bold text-[#4a5d4e]">Aperçu refonte — catalogue de démonstration, prix à valider.</p>
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <select aria-label="État" value={cond} onChange={e => setCond(e.target.value)} className="rounded-full border-2 border-[#0b7a00] bg-white px-4 py-2 text-sm font-bold text-[#0a2e12]">
           <option value="tout">Filtrer : tous les états</option><option>Scellé</option><option>Venant</option>
@@ -46,7 +47,9 @@ function Boutique() {
           <button key={c} className={chip(cat === c)} onClick={() => { setCat(c); setVisible(12); }}>{CATEGORY_LABELS[c]}</button>
         ))}
       </div>
-      {list.length === 0 ? (
+      {loading ? (
+        <p className="mt-10 text-center font-bold text-[#4a5d4e]">Chargement des modèles…</p>
+      ) : list.length === 0 ? (
         <div className="mt-10 rounded-[1.6rem] bg-[#eaf6e9] p-8 text-center">
           <p className="font-black text-[#0a2e12]">Aucun modèle ne correspond.</p>
           <button onClick={() => { setCat('tout'); setCond('tout'); }} className="mt-3 rounded-full bg-[#0b7a00] px-5 py-2.5 font-bold text-white">Effacer les filtres</button>
