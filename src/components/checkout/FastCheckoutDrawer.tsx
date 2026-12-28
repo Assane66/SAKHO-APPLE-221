@@ -92,7 +92,7 @@ export function FastCheckoutDrawer({
         ? `\n- Adresse : ${address}`
         : '\n- Mode : Retrait en boutique';
 
-      const message = `Bonjour Khalil Apple ! Je souhaite commander :\n- Produit : ${productName}\n- Stockage : ${selectedStorage}\n- Prix produit : ${displayPrice} CFA\n- Livraison : ${deliveryMethod === 'domicile' ? 'Tarif à confirmer' : 'Gratuit (retrait)'}\n- Total produit : ${displayTotal} CFA\n- Client : ${fullName}\n- Téléphone : ${phone}${adresseInfo}`;
+      const message = `Bonjour Sakho Apple ! Je souhaite commander :\n- Produit : ${productName}\n- Stockage : ${selectedStorage}\n- Prix produit : ${displayPrice} CFA\n- Livraison : ${deliveryMethod === 'domicile' ? 'Tarif à confirmer' : 'Gratuit (retrait)'}\n- Total produit : ${displayTotal} CFA\n- Client : ${fullName}\n- Téléphone : ${phone}${adresseInfo}`;
       const targetNumber = whatsappNumber.replace(/\+/g, '');
       const whatsappUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
 
@@ -157,7 +157,7 @@ export function FastCheckoutDrawer({
               </div>
               <h4 className="text-2xl font-bold text-emerald-400">Commande Transmise !</h4>
               <p className="text-sm text-zinc-300 max-w-xs mx-auto">
-                Redirection vers WhatsApp Khalil Apple pour confirmation de votre livraison.
+                Redirection vers WhatsApp Sakho Apple pour confirmation de votre livraison.
               </p>
               <button
                 onClick={onClose}

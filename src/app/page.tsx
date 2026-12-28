@@ -540,7 +540,7 @@ export default function Home() {
       <section className="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-12 w-full space-y-8">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4">
           <div className="space-y-2">
-            <span className="section-label">Catalogue Khalil Apple</span>
+            <span className="section-label">Catalogue Sakho Apple</span>
             <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
               Tous nos <span className="gold-text">iPhones du Catalogue</span>
             </h2>

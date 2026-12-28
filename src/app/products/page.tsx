@@ -263,7 +263,7 @@ function ProductsPageContent() {
   return (
     <div className="catalog-shell px-4 py-10 md:px-8 md:py-16">
       <div className="mb-10 max-w-2xl">
-        <p className="section-kicker mb-3">La collection Khalil Apple</p>
+        <p className="section-kicker mb-3">La collection Sakho Apple</p>
         <h1 className="text-4xl font-bold tracking-tight sm:text-6xl font-headline">Le bon iPhone,<br /><span className="gold-text-static">sans compromis.</span></h1>
         <p className="mt-4 text-muted-foreground">Des modèles contrôlés, des prix clairs et une expérience d’achat pensée pour aller à l’essentiel.</p>
       </div>

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, Package, ShoppingCart, Repeat, Tag, Percent, ImageIcon, Users, Settings, Zap, Database, HandCoins, Sparkles, Box } from "lucide-react";
 import { cn } from "@/lib/utils";
-import Image from "next/image";
 import { useAdminNotifications } from "@/context/AdminNotificationContext";
 
 const navLinks = [
@@ -39,14 +38,7 @@ export function AdminSidebar({ isMobile = false }) {
     <aside className={cn("fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r bg-background md:flex", { "flex z-50": isMobile })}>
       <div className="flex h-14 items-center border-b px-6">
         <Link href="/" className="flex items-center gap-2 font-semibold">
-          <Image 
-            src="https://res.cloudinary.com/dm6yuokre/image/upload/v1752163215/IMG-20250710-WA0000-removebg-preview_uunwq2.png"
-            alt="Khalil Apple Logo"
-            width={24}
-            height={24}
-            className="h-6 w-6"
-          />
-          <span className="">Khalil Apple</span>
+          <span className="">Sakho Apple</span>
         </Link>
       </div>
       <nav className="flex-1 overflow-auto py-4">

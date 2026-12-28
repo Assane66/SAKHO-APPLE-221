@@ -146,7 +146,7 @@ export default function CheckoutPage() {
         ? `\n• Adresse de livraison : ${values.customerAddress}`
         : '\n• Mode : Retrait en magasin (Gratuit)';
 
-      const message = `Bonjour Khalil Apple ! Je viens de passer une commande :\n\n${itemsListText}\n\n• Sous-total : ${cartTotal.toLocaleString('fr-FR')} CFA\n• Livraison : ${deliveryLabel}\n• Total à payer : ${finalTotal.toLocaleString('fr-FR')} CFA\n\n• Client : ${values.customerName}\n• Téléphone : ${values.customerPhone}${adresseInfo}`;
+      const message = `Bonjour Sakho Apple ! Je viens de passer une commande :\n\n${itemsListText}\n\n• Sous-total : ${cartTotal.toLocaleString('fr-FR')} CFA\n• Livraison : ${deliveryLabel}\n• Total à payer : ${finalTotal.toLocaleString('fr-FR')} CFA\n\n• Client : ${values.customerName}\n• Téléphone : ${values.customerPhone}${adresseInfo}`;
       const targetNumber = whatsappNumber.replace(/\+/g, '');
       const whatsappUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(message)}`;
 

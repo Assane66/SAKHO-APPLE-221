@@ -23,14 +23,8 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: 'Khalil Apple',
+  title: 'Sakho Apple',
   description: 'Une sélection d’iPhone fiables, disponibles au Sénégal.',
-  icons: [
-    {
-      rel: 'icon',
-      url: 'https://res.cloudinary.com/dm6yuokre/image/upload/v1773361864/IMG-20260313-WA0005_2_zsrrym.jpg',
-    },
-  ],
 };
 
 export default function RootLayout({

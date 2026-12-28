@@ -19,7 +19,7 @@ interface StoredCache<T> {
 }
 
 const CACHE_TTL_MS = 5 * 60 * 1000; // 5 minutes de validité
-const LOCAL_STORAGE_KEY = 'khalil_apple_home_cache';
+const LOCAL_STORAGE_KEY = 'sakho_apple_home_cache';
 
 let memoryHomeCache: StoredCache<HomePageCachedData> | null = null;
 

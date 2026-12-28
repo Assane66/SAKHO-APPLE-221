@@ -103,7 +103,7 @@ export function FlipClockTimer({
       <div className="space-y-2 text-center md:text-left z-10">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-extrabold uppercase tracking-widest animate-pulse">
           <Flame className="w-3.5 h-3.5 fill-amber-400" />
-          EXCLU KHALIL APPLE
+          EXCLU SAKHO APPLE
         </div>
         <h3 className="text-2xl md:text-4xl font-extrabold text-foreground uppercase tracking-tight">
           {title}

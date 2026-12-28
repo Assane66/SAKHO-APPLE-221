@@ -49,7 +49,7 @@ const CLOUDINARY_CLOUD_NAME = 'dm6yuokre';
 const CLOUDINARY_UPLOAD_PRESET = 'khalil_apple';
 
 const DEFAULT_HERO_CONFIG: HeroConfig = {
-  badge: "L'Excellence Khalil Apple au Sénégal",
+  badge: "L'Excellence Sakho Apple au Sénégal",
   title: "iPhone 17 Pro Max.",
   subtitle: "Design Titane Absolu.",
   description: "Découvrez la toute nouvelle génération d'iPhones scellés et reconditionnés premium. Garantie 1 mois, livraison express en 24h et estimation IA instantanée.",
@@ -246,7 +246,7 @@ export default function AdminHeroPage() {
       // Invalider le cache local pour actualisation immédiate
       if (typeof window !== 'undefined') {
         try {
-          localStorage.removeItem('khalil_apple_home_cache');
+          localStorage.removeItem('sakho_apple_home_cache');
         } catch {
           // ignore
         }
@@ -417,7 +417,7 @@ export default function AdminHeroPage() {
                   id="badge-input"
                   value={config.badge || ''}
                   onChange={(e) => setConfig({ ...config, badge: e.target.value })}
-                  placeholder="L'Excellence Khalil Apple au Sénégal"
+                  placeholder="L'Excellence Sakho Apple au Sénégal"
                   className="mt-1 bg-zinc-900 border-zinc-800"
                 />
               </div>

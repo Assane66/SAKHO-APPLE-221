@@ -23,7 +23,7 @@ export function Header() {
   const router = useRouter();
   const { toast } = useToast();
   const { cart } = useCart();
-  const [brand, setBrand] = useState({ name: 'Khalil Apple', logo: 'https://res.cloudinary.com/dm6yuokre/image/upload/v1773361864/IMG-20260313-WA0005_2_zsrrym.jpg' });
+  const [brand, setBrand] = useState({ name: 'Sakho Apple', logo: '' });
   const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   useEffect(() => {
@@ -37,8 +37,8 @@ export function Header() {
       if (!snapshot.exists()) return;
       const data = snapshot.data();
       setBrand({
-        name: data.shopName || 'Khalil Apple',
-        logo: data.logoUrl || data.logo || 'https://res.cloudinary.com/dm6yuokre/image/upload/v1773361864/IMG-20260313-WA0005_2_zsrrym.jpg',
+        name: data.shopName || 'Sakho Apple',
+        logo: data.logoUrl || data.logo || '',
       });
       const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
       if (favicon && (data.faviconUrl || data.logoUrl || data.logo)) {
@@ -64,9 +64,11 @@ export function Header() {
         {/* Logo */}
         <div className="mr-auto flex items-center">
           <Link href="/" className="flex items-center space-x-3 group">
-            <Image src={brand.logo} alt={`${brand.name} logo`} width={42} height={42}
-              className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105"
-            />
+            {brand.logo ? (
+              <Image src={brand.logo} alt={`${brand.name} logo`} width={42} height={42}
+                className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105"
+              />
+            ) : null}
             <span className="brand-wordmark" translate="no">
               {brand.name}
             </span>

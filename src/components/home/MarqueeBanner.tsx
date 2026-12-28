@@ -5,8 +5,8 @@ import { Truck, ShieldCheck, Zap, CreditCard, Award, RefreshCw, Sparkles } from 
 
 const REASSURANCE_ITEMS = [
   { icon: Truck, text: 'LIVRAISON EXPRESS 24H À DAKAR & RÉGIONS', color: 'text-amber-400' },
-  { icon: ShieldCheck, text: 'GARANTIE 1 MOIS CERTIFIÉE KHALIL APPLE', color: 'text-yellow-300' },
-  { icon: Zap, text: 'PROMOTIONS EXCLUSIVES KHALIL APPLE', color: 'text-amber-400' },
+  { icon: ShieldCheck, text: 'GARANTIE 1 MOIS CERTIFIÉE SAKHO APPLE', color: 'text-yellow-300' },
+  { icon: Zap, text: 'PROMOTIONS EXCLUSIVES SAKHO APPLE', color: 'text-amber-400' },
   { icon: CreditCard, text: 'PAIEMENT SÉCURISÉ À LA LIVRAISON (CASH / WAVE / OM)', color: 'text-yellow-200' },
   { icon: Award, text: 'PRODUITS APPLE 100% AUTHENTIQUES', color: 'text-amber-300' },
   { icon: RefreshCw, text: 'REPRISE & ÉCHANGE INSTANTANÉ AVEC IA', color: 'text-yellow-400' },

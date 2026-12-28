@@ -42,10 +42,10 @@ export function Footer() {
     getSettings().then(setSettings);
   }, []);
 
-  const shopName = settings.shopName || 'Khalil Apple';
-  const address = settings.address || 'Tivaouane Peulh';
+  const shopName = settings.shopName || 'Sakho Apple';
+  const address = settings.address || 'Medina Rue 37 angle 20, Dakar';
   const contactPhones = splitPhoneNumbers(settings.contactPhone || '+221781395893');
-  const contactEmail = settings.contactEmail || 'baalhassane521@gmail.com';
+  const contactEmail = settings.contactEmail || 'sakho1555@gmail.com';
   const facebookUrl = settings.facebookUrl;
   const instagramUrl = settings.instagramUrl;
   const tiktokUrl = settings.tiktokUrl || 'https://vm.tiktok.com/ZMHgBjJwjqgsS-ysH6R/';
@@ -61,11 +61,13 @@ export function Footer() {
           {/* Brand Column */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center space-x-3 group">
-              <Image
-                src={settings.logoUrl || settings.logo || 'https://res.cloudinary.com/dm6yuokre/image/upload/v1773361864/IMG-20260313-WA0005_2_zsrrym.jpg'}
-                alt={`${shopName} Logo`} width={42} height={42}
-                className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105"
-              />
+              {(settings.logoUrl || settings.logo) ? (
+                <Image
+                  src={settings.logoUrl || settings.logo || ''}
+                  alt={`${shopName} Logo`} width={42} height={42}
+                  className="h-10 w-10 object-contain transition-transform duration-300 group-hover:scale-105"
+                />
+              ) : null}
               <span className="brand-wordmark" translate="no">{shopName}</span>
             </Link>
             <p className="text-sm text-muted-foreground leading-relaxed">
