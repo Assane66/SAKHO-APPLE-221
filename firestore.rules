@@ -76,7 +76,27 @@ service cloud.firestore {
 
     // === DEMANDES D'ÉCHANGE ===
     match /exchanges/{exchangeId} {
-      allow create: if true;
+      // Création publique contrôlée : mêmes bornes que les commandes.
+      // Champs envoyés par le site : currentModel, desiredModel,
+      // photoUrls (optionnel), contactPhone, status, createdAt.
+      allow create: if request.resource.data.keys().hasOnly([
+            'currentModel', 'desiredModel', 'photoUrls', 'contactPhone',
+            'status', 'createdAt'
+          ])
+        && request.resource.data.currentModel is string
+        && request.resource.data.currentModel.size() >= 2
+        && request.resource.data.currentModel.size() <= 160
+        && request.resource.data.desiredModel is string
+        && request.resource.data.desiredModel.size() >= 2
+        && request.resource.data.desiredModel.size() <= 160
+        && request.resource.data.contactPhone is string
+        && request.resource.data.contactPhone.size() >= 8
+        && request.resource.data.contactPhone.size() <= 30
+        && request.resource.data.status == 'En attente'
+        && request.resource.data.createdAt is timestamp
+        && (!('photoUrls' in request.resource.data)
+            || (request.resource.data.photoUrls is list
+                && request.resource.data.photoUrls.size() <= 6));
       allow read, update, delete: if isAdmin();
     }
 
@@ -99,16 +119,16 @@ service cloud.firestore {
     }
 
     // === INVENTORY & STOCK ===
+    // Vérifié le 28/12/2026 : la boutique publique lit uniquement `products`,
+    // aucun usage public d'inventory/stock dans le code. Lecture admin seulement
+    // (ces collections peuvent contenir des IMEI).
     match /inventory/{itemId} {
-      // Transitional: the public catalogue currently reads availability from
-      // this collection. Move public availability to a separate projection
-      // before changing this to isAdmin(), otherwise the storefront breaks.
-      allow read: if true;
+      allow read: if isAdmin();
       allow create, update, delete: if isAdmin();
     }
 
     match /stock/{itemId} {
-      allow read: if true;
+      allow read: if isAdmin();
       allow create, update, delete: if isAdmin();
     }
 

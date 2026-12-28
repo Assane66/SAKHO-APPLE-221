@@ -1,28 +1,20 @@
-// src/components/admin/admin-sidebar.tsx
 'use client';
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Package, ShoppingCart, Repeat, Tag, Percent, ImageIcon, Users, Settings, Zap, Database, HandCoins, Sparkles, Box } from "lucide-react";
+import { Home, Package, ShoppingCart, Repeat, Settings } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAdminNotifications } from "@/context/AdminNotificationContext";
 
+// Menu volontairement réduit au strict nécessaire (demande de Lélé, 28/12/2026).
+// Les anciennes pages (hero, stock IMEI, catégories, promos, bannières, clients,
+// dettes, import…) restent accessibles par URL directe, mais hors du menu.
 const navLinks = [
-  { href: "/admin/dashboard", label: "Dashboard", icon: Home, notificationKey: 'none' },
+  { href: "/admin/dashboard", label: "Tableau de bord", icon: Home, notificationKey: 'none' },
   { href: "/admin/products", label: "Produits", icon: Package, notificationKey: 'none' },
-  { href: "/admin/hero", label: "Vitrine Hero 3D", icon: Box, notificationKey: 'none' },
-  { href: "/admin/featured", label: "Mises en avant", icon: Sparkles, notificationKey: 'none' },
-  { href: "/admin/stock", label: "Stock (IMEI)", icon: Database, notificationKey: 'none' },
   { href: "/admin/orders", label: "Commandes", icon: ShoppingCart, notificationKey: 'orders' },
   { href: "/admin/exchanges", label: "Échanges", icon: Repeat, notificationKey: 'exchanges' },
-  { href: "/admin/categories", label: "Catégories", icon: Tag, notificationKey: 'none' },
-  { href: "/admin/promo", label: "Promotions", icon: Percent, notificationKey: 'none' },
-  { href: "/admin/flash-sales", label: "Ventes", icon: Zap, notificationKey: 'none' },
-  { href: "/admin/banners", label: "Bannières", icon: ImageIcon, notificationKey: 'none' },
-  { href: "/admin/customers", label: "Clients", icon: Users, notificationKey: 'none' },
-  { href: "/admin/debts", label: "Dettes", icon: HandCoins, notificationKey: 'none' },
   { href: "/admin/settings", label: "Paramètres", icon: Settings, notificationKey: 'none' },
-  { href: "/admin/import-catalogue", label: "Import catalogue", icon: Package, notificationKey: 'none' },
 ];
 
 export function AdminSidebar({ isMobile = false }) {
@@ -37,13 +29,14 @@ export function AdminSidebar({ isMobile = false }) {
 
   return (
     <aside className={cn("fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r bg-background md:flex", { "flex z-50": isMobile })}>
-      <div className="flex h-14 items-center border-b px-6">
-        <Link href="/" className="flex items-center gap-2 font-semibold">
-          <span className="">Sakho Apple</span>
+      <div className="flex h-16 items-center border-b px-6">
+        <Link href="/" className="flex items-center gap-2 text-lg font-black text-[#0a4d2e]">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#087f3c] text-sm font-black text-white">SA</span>
+          Sakho Apple
         </Link>
       </div>
-      <nav className="flex-1 overflow-auto py-4">
-        <div className="grid items-start px-4 text-sm font-medium">
+      <nav className="flex-1 overflow-auto p-3">
+        <div className="grid gap-2">
           {navLinks.map(link => {
             const isActive = pathname === link.href;
             const LinkIcon = link.icon;
@@ -54,14 +47,14 @@ export function AdminSidebar({ isMobile = false }) {
                 key={link.href}
                 href={link.href}
                 className={cn(
-                  "flex items-center gap-3 rounded-lg px-3 py-2 text-muted-foreground transition-all hover:text-primary relative",
-                  isActive && "bg-muted text-primary"
+                  "relative flex min-h-[56px] items-center gap-3 rounded-2xl px-4 text-base font-bold transition-colors",
+                  isActive ? "bg-[#087f3c] text-white" : "text-[#0a4d2e] hover:bg-[#e8f5ec]"
                 )}
               >
-                <LinkIcon className="h-4 w-4" />
+                <LinkIcon className="h-6 w-6 shrink-0" />
                 <span>{link.label}</span>
                 {notificationCount > 0 && (
-                  <span className="ml-auto flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white">
+                  <span className="ml-auto flex h-7 min-w-7 items-center justify-center rounded-full bg-[#f5b301] px-1.5 text-sm font-black text-[#0a4d2e]">
                     {notificationCount}
                   </span>
                 )}
@@ -69,6 +62,9 @@ export function AdminSidebar({ isMobile = false }) {
             )
           })}
         </div>
+        <p className="mt-6 px-2 text-xs leading-relaxed text-muted-foreground">
+          Besoin d’autre chose ? Demande à Muse, il s’en occupe.
+        </p>
       </nav>
     </aside>
   );

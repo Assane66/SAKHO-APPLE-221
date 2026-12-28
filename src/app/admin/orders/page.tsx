@@ -7,12 +7,12 @@ import { useAdminTableFilters, searchInFields, sortByString, sortByNumber, sortB
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Download, MoreHorizontal, Loader2, Truck, CheckCircle, Package, Store, Eye } from "lucide-react";
+import { Download, MoreHorizontal, Loader2, Truck, CheckCircle, Package, Store, Eye, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger, DropdownMenuSeparator } from "@/components/ui/dropdown-menu";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { db } from '@/lib/firebase';
-import { collection, onSnapshot, query, doc, updateDoc, DocumentData, orderBy } from 'firebase/firestore';
+import { collection, onSnapshot, query, doc, updateDoc, deleteDoc, DocumentData, orderBy } from 'firebase/firestore';
 import { useToast } from "@/hooks/use-toast";
 import Image from 'next/image';
 import { Separator } from '@/components/ui/separator';
@@ -31,6 +31,9 @@ export default function OrdersPage() {
   const [orders, setOrders] = useState<DocumentData[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [selectedOrder, setSelectedOrder] = useState<DocumentData | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState<DocumentData | null>(null);
+  const [confirmCleanup, setConfirmCleanup] = useState(false);
+  const [busy, setBusy] = useState(false);
   const { toast } = useToast();
   const { clearNewOrders } = useAdminNotifications();
 
@@ -57,6 +60,52 @@ export default function OrdersPage() {
       console.error(error);
       toast({ variant: "destructive", title: "Erreur", description: "Impossible de mettre à jour le statut." });
     }
+  };
+
+
+  // Sauvegarde complète des commandes (fichier JSON téléchargé) avant tout nettoyage.
+  const downloadBackup = () => {
+    const payload = {
+      exportedAt: new Date().toISOString(),
+      count: orders.length,
+      orders: orders.map(o => JSON.parse(JSON.stringify(o))),
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sauvegarde-commandes-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast({ title: "Sauvegarde téléchargée", description: `${orders.length} commande(s) dans le fichier.` });
+  };
+
+  const deleteOrder = async (order: DocumentData) => {
+    setBusy(true);
+    try {
+      await deleteDoc(doc(db, "orders", order.id));
+      toast({ title: "Commande supprimée", description: "La commande a été supprimée." });
+      setConfirmDelete(null);
+      if (selectedOrder?.id === order.id) setSelectedOrder(null);
+    } catch (error) {
+      console.error(error);
+      toast({ variant: "destructive", title: "Erreur", description: "Impossible de supprimer cette commande." });
+    } finally { setBusy(false); }
+  };
+
+  // Nettoyage demandé par Lélé : supprimer toutes les commandes sauf la plus récente.
+  const cleanupOrders = async () => {
+    const sorted = [...orders].sort((a, b) => (b.date?.seconds || 0) - (a.date?.seconds || 0));
+    const toDelete = sorted.slice(1);
+    setBusy(true);
+    try {
+      for (const o of toDelete) await deleteDoc(doc(db, "orders", o.id));
+      toast({ title: "Nettoyage terminé", description: `${toDelete.length} ancienne(s) commande(s) supprimée(s). La plus récente est gardée.` });
+      setConfirmCleanup(false);
+    } catch (error) {
+      console.error(error);
+      toast({ variant: "destructive", title: "Erreur", description: "Le nettoyage a échoué en cours de route. Vérifie la liste." });
+    } finally { setBusy(false); }
   };
 
   const handleViewOrder = (order: DocumentData) => {
@@ -101,14 +150,46 @@ export default function OrdersPage() {
 
   return (
     <>
-      <div className="space-y-8">
+      <div className="space-y-6 overflow-x-clip">
         <div className="flex items-center justify-between">
           <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">Commandes</h1>
-          <Button variant="outline" disabled>
-            <Download className="mr-2 h-4 w-4" />
-            Exporter (CSV)
-          </Button>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" onClick={downloadBackup} disabled={busy || orders.length === 0} className="min-h-[48px] rounded-full font-bold">
+              <Download className="mr-2 h-4 w-4" /> Sauvegarde
+            </Button>
+            <Button variant="destructive" onClick={() => setConfirmCleanup(true)} disabled={busy || orders.length <= 1} className="min-h-[48px] rounded-full font-bold">
+              <Trash2 className="mr-2 h-4 w-4" /> Nettoyer les anciennes
+            </Button>
+          </div>
         </div>
+
+        {confirmCleanup && (
+          <div className="space-y-3 rounded-[1.4rem] border-2 border-red-300 bg-red-50 p-5">
+            <p className="text-base font-black text-red-900">
+              Supprimer {Math.max(orders.length - 1, 0)} ancienne(s) commande(s) et garder seulement la plus récente ?
+            </p>
+            <p className="text-sm text-red-900/80">Pense à télécharger la sauvegarde d’abord. Cette action ne peut pas être annulée ici.</p>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="destructive" onClick={cleanupOrders} disabled={busy} className="min-h-[52px] rounded-full px-6 font-black">
+                {busy ? 'Suppression…' : 'Oui, supprimer les anciennes'}
+              </Button>
+              <Button variant="outline" onClick={() => setConfirmCleanup(false)} disabled={busy} className="min-h-[52px] rounded-full px-6 font-bold">Non, revenir</Button>
+            </div>
+          </div>
+        )}
+        {confirmDelete && (
+          <div className="space-y-3 rounded-[1.4rem] border-2 border-red-300 bg-red-50 p-5">
+            <p className="text-base font-black text-red-900">
+              Supprimer la commande de {confirmDelete.customerName || 'ce client'} ({confirmDelete.totalFormatted || ''}) ?
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="destructive" onClick={() => deleteOrder(confirmDelete)} disabled={busy} className="min-h-[52px] rounded-full px-6 font-black">
+                {busy ? 'Suppression…' : 'Oui, supprimer'}
+              </Button>
+              <Button variant="outline" onClick={() => setConfirmDelete(null)} disabled={busy} className="min-h-[52px] rounded-full px-6 font-bold">Non, revenir</Button>
+            </div>
+          </div>
+        )}
 
         <Card>
           <CardHeader>
@@ -198,6 +279,10 @@ export default function OrdersPage() {
                             </DropdownMenuItem>
                             <DropdownMenuItem onClick={() => updateOrderStatus(order.id, 'Livrée')}>
                                <CheckCircle className="mr-2 h-4 w-4" /> Livrée
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem onClick={() => setConfirmDelete(order)} className="font-bold text-red-600">
+                              <Trash2 className="mr-2 h-4 w-4" /> Supprimer cette commande
                             </DropdownMenuItem>
                           </DropdownMenuContent>
                         </DropdownMenu>

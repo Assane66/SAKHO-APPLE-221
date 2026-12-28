@@ -1,255 +1,109 @@
-// src/app/admin/dashboard/page.tsx
 'use client';
 
-import { BarChart, LineChart, PieChart, Loader2 } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Badge } from '@/components/ui/badge';
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
-import { Line, LineChart as RechartsLineChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
-import { useEffect, useState } from "react";
-import { collection, onSnapshot, query, orderBy, limit } from 'firebase/firestore';
+import Link from 'next/link';
+import { Loader2, Package, Plus, Repeat, ShoppingCart } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { collection, onSnapshot, query, orderBy, where } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
-import { format } from 'date-fns';
-import { fr } from 'date-fns/locale';
 
-interface Stats {
-    totalRevenue: number;
-    totalSales: number;
-    customerCount: number;
-}
-interface MonthlySales {
-    month: string;
-    sales: number;
-}
-interface TopProduct {
-    name: string;
-    sales: number;
-}
-interface RecentOrder {
-    id: string;
-    customer: string;
-    total: string;
-    status: string;
-}
-
+// Tableau de bord simplifié : l'essentiel en un coup d'œil, gros boutons tactiles.
 export default function AdminDashboardPage() {
-    const [stats, setStats] = useState<Stats>({ totalRevenue: 0, totalSales: 0, customerCount: 0 });
-    const [salesData, setSalesData] = useState<MonthlySales[]>([]);
-    const [topProducts, setTopProducts] = useState<TopProduct[]>([]);
-    const [recentOrders, setRecentOrders] = useState<RecentOrder[]>([]);
-    const [isLoading, setIsLoading] = useState(true);
+  const [orders, setOrders] = useState<any[]>([]);
+  const [activeProducts, setActiveProducts] = useState<number | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
-    useEffect(() => {
-        const ordersQuery = query(collection(db, "orders"), orderBy("date", "desc"));
+  useEffect(() => {
+    const unsubOrders = onSnapshot(
+      query(collection(db, 'orders'), orderBy('date', 'desc')),
+      (snap) => {
+        setOrders(snap.docs.map(d => ({ id: d.id, ...d.data() })));
+        setIsLoading(false);
+      },
+      () => setIsLoading(false),
+    );
+    const unsubProducts = onSnapshot(
+      query(collection(db, 'products'), where('status', '==', 'active')),
+      (snap) => setActiveProducts(snap.size),
+      () => setActiveProducts(null),
+    );
+    return () => { unsubOrders(); unsubProducts(); };
+  }, []);
 
-        const unsubscribe = onSnapshot(ordersQuery, (snapshot) => {
-            const orders: any[] = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+  if (isLoading) {
+    return (
+      <div className="flex h-[60vh] w-full items-center justify-center">
+        <Loader2 className="h-10 w-10 animate-spin text-[#087f3c]" />
+      </div>
+    );
+  }
 
-            let totalRevenue = 0;
-            const customerPhones = new Set<string>();
-            const productSales = new Map<string, number>();
-            const monthlySales: { [key: string]: number } = {};
+  const now = new Date();
+  const sameDay = (d: Date) => d.toDateString() === now.toDateString();
+  const sameMonth = (d: Date) => d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  const orderDate = (o: any) => o.date?.seconds ? new Date(o.date.seconds * 1000) : null;
 
-            orders.forEach((order: any) => {
-                if (order.total) {
-                    totalRevenue += order.total;
-                }
-                if (order.customerPhone) {
-                    customerPhones.add(order.customerPhone);
-                }
+  const pending = orders.filter(o => !o.status || o.status === 'En attente').length;
+  const revenueToday = orders.reduce((s, o) => { const d = orderDate(o); return d && sameDay(d) ? s + (o.total || 0) : s; }, 0);
+  const revenueMonth = orders.reduce((s, o) => { const d = orderDate(o); return d && sameMonth(d) ? s + (o.total || 0) : s; }, 0);
+  const fmt = (n: number) => `${n.toLocaleString('fr-FR')} FCFA`;
 
-                order.items?.forEach((item: any) => {
-                    productSales.set(item.name, (productSales.get(item.name) || 0) + item.quantity);
-                });
-                
-                if (order.date?.seconds) {
-                    const month = format(new Date(order.date.seconds * 1000), 'MMM yyyy', { locale: fr });
-                    monthlySales[month] = (monthlySales[month] || 0) + (order.total || 0);
-                }
-            });
+  const stats = [
+    { label: 'Commandes en attente', value: String(pending), href: '/admin/orders' },
+    { label: "Ventes aujourd'hui", value: fmt(revenueToday), href: '/admin/orders' },
+    { label: 'Ventes ce mois', value: fmt(revenueMonth), href: '/admin/orders' },
+    { label: 'Produits en vente', value: activeProducts === null ? '—' : String(activeProducts), href: '/admin/products' },
+  ];
 
-            setStats({
-                totalRevenue,
-                totalSales: orders.length,
-                customerCount: customerPhones.size,
-            });
-
-            const sortedTopProducts = Array.from(productSales.entries())
-                .map(([name, sales]) => ({ name, sales }))
-                .sort((a, b) => b.sales - a.sales)
-                .slice(0, 5);
-            setTopProducts(sortedTopProducts);
-
-            const last6Months = Array.from({ length: 6 }, (_, i) => {
-                const d = new Date();
-                d.setMonth(d.getMonth() - i);
-                return format(d, 'MMM yyyy', { locale: fr });
-            }).reverse();
-
-            const chartData = last6Months.map(month => ({
-                month: month.charAt(0).toUpperCase() + month.slice(1),
-                sales: monthlySales[month] || 0
-            }));
-            setSalesData(chartData);
-            
-            const recent = orders.slice(0, 5).map(order => ({
-                id: order.id.substring(0, 7),
-                customer: order.customerName,
-                total: order.totalFormatted || `${order.total?.toLocaleString('fr-FR')} CFA` || '0 CFA',
-                status: order.status || 'En attente'
-            }));
-            setRecentOrders(recent);
-            
-            setIsLoading(false);
-        });
-
-        return () => unsubscribe();
-    }, []);
-
-    if (isLoading) {
-        return (
-            <div className="flex h-[80vh] w-full items-center justify-center">
-                <Loader2 className="h-12 w-12 animate-spin text-primary" />
-            </div>
-        );
-    }
-  
   return (
-    <div className="space-y-8">
-      <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">Tableau de Bord</h1>
-      
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Chiffre d'affaires (CA)</CardTitle>
-            <BarChart className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{stats.totalRevenue.toLocaleString('fr-FR')} CFA</div>
-            <p className="text-xs text-muted-foreground">Basé sur toutes les commandes</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Clients</CardTitle>
-            <PieChart className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+{stats.customerCount}</div>
-            <p className="text-xs text-muted-foreground">Nombre de clients uniques</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Ventes</CardTitle>
-            <LineChart className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+{stats.totalSales}</div>
-            <p className="text-xs text-muted-foreground">Nombre total de commandes</p>
-          </CardContent>
-        </Card>
+    <div className="mx-auto max-w-3xl space-y-6 overflow-x-clip">
+      <h1 className="text-3xl font-black text-[#0a4d2e]">Tableau de bord</h1>
+
+      <div className="grid grid-cols-2 gap-3">
+        {stats.map(s => (
+          <Link key={s.label} href={s.href} className="rounded-[1.4rem] bg-[#e8f5ec] p-4">
+            <p className="text-sm font-bold text-[#46624f]">{s.label}</p>
+            <p className="mt-1 break-words text-2xl font-black text-[#0a4d2e]">{s.value}</p>
+          </Link>
+        ))}
       </div>
 
-      <div className="grid gap-8 lg:grid-cols-2">
-        <Card>
-            <CardHeader>
-                <CardTitle>Ventes des 6 derniers mois</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="h-[300px] w-full">
-                {salesData.length === 0 ? (
-                  <div className="flex h-full items-center justify-center text-muted-foreground">
-                    <p>Aucune donnée de vente disponible.</p>
-                  </div>
-                ) : (
-                  <ResponsiveContainer width="100%" height="100%">
-                      <RechartsLineChart data={salesData} margin={{ top: 5, right: 20, left: -10, bottom: 5 }}>
-                          <XAxis dataKey="month" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
-                          <YAxis stroke="#888888" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => `${(value as number / 1000)}k`} />
-                          <Tooltip contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }} formatter={(value: number) => [`${value.toLocaleString('fr-FR')} CFA`, "Ventes"]}/>
-                          <Line type="monotone" dataKey="sales" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 8 }} />
-                      </RechartsLineChart>
-                  </ResponsiveContainer>
-                )}
-              </div>
-            </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Top 5 des produits</CardTitle>
-            <CardDescription>Les produits les plus vendus au total.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead>Produit</TableHead>
-                        <TableHead className="text-right">Ventes (unités)</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {topProducts.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={2} className="h-24 text-center">
-                        Aucun produit vendu.
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    topProducts.map(product => (
-                        <TableRow key={product.name}>
-                            <TableCell className="font-medium">{product.name}</TableCell>
-                            <TableCell className="text-right">{product.sales}</TableCell>
-                        </TableRow>
-                    ))
-                  )}
-                </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Link href="/admin/products/new" className="flex min-h-[64px] items-center justify-center gap-2 rounded-full bg-[#087f3c] px-5 text-base font-black text-white">
+          <Plus className="h-6 w-6" /> Ajouter un produit
+        </Link>
+        <Link href="/admin/orders" className="flex min-h-[64px] items-center justify-center gap-2 rounded-full bg-[#f5b301] px-5 text-base font-black text-[#0a4d2e]">
+          <ShoppingCart className="h-6 w-6" /> Voir les commandes
+        </Link>
+        <Link href="/admin/exchanges" className="flex min-h-[64px] items-center justify-center gap-2 rounded-full border-2 border-[#087f3c] px-5 text-base font-black text-[#0a4d2e]">
+          <Repeat className="h-6 w-6" /> Demandes d’échange
+        </Link>
       </div>
 
-      <Card>
-        <CardHeader>
-            <CardTitle>Commandes récentes</CardTitle>
-        </CardHeader>
-        <CardContent>
-            <Table>
-                <TableHeader>
-                    <TableRow>
-                        <TableHead>ID Commande</TableHead>
-                        <TableHead>Client</TableHead>
-                        <TableHead>Total</TableHead>
-                        <TableHead>Statut</TableHead>
-                    </TableRow>
-                </TableHeader>
-                <TableBody>
-                    {recentOrders.length === 0 ? (
-                      <TableRow>
-                        <TableCell colSpan={4} className="h-24 text-center">
-                          Aucune commande récente.
-                        </TableCell>
-                      </TableRow>
-                    ) : (
-                      recentOrders.map(order => (
-                          <TableRow key={order.id}>
-                              <TableCell className="font-mono">{order.id}</TableCell>
-                              <TableCell>{order.customer}</TableCell>
-                              <TableCell>{order.total}</TableCell>
-                              <TableCell>
-                                  <Badge variant={order.status === "Livrée" ? "default" : order.status === "En cours" ? "secondary" : "outline"}>
-                                      {order.status}
-                                  </Badge>
-                              </TableCell>
-                          </TableRow>
-                      ))
-                    )}
-                </TableBody>
-            </Table>
-        </CardContent>
-      </Card>
+      <section className="rounded-[1.4rem] border border-[#cfe6d6] bg-white p-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-xl font-black text-[#0a4d2e]">Dernières commandes</h2>
+          <Link href="/admin/orders" className="shrink-0 text-sm font-bold text-[#087f3c]">Tout voir →</Link>
+        </div>
+        {orders.length === 0 ? (
+          <p className="mt-3 text-[#46624f]">Aucune commande pour le moment.</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-[#e8f5ec]">
+            {orders.slice(0, 5).map(o => (
+              <li key={o.id} className="flex items-center justify-between gap-3 py-3">
+                <div className="min-w-0">
+                  <p className="truncate font-bold text-[#0a4d2e]">{o.customerName || 'Client'}</p>
+                  <p className="text-sm text-[#46624f]">{o.status || 'En attente'}</p>
+                </div>
+                <p className="shrink-0 font-black text-[#0a4d2e]">{o.totalFormatted || fmt(o.total || 0)}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <Link href="/admin/products" className="flex min-h-[56px] items-center justify-center gap-2 rounded-full bg-[#e8f5ec] px-5 font-black text-[#0a4d2e]">
+        <Package className="h-5 w-5" /> Gérer mes produits
+      </Link>
     </div>
   );
 }

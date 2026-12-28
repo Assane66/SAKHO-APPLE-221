@@ -22,6 +22,7 @@ export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Map<string, string>>(new Map());
   const [isLoading, setIsLoading] = useState(true);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const { toast } = useToast();
   const router = useRouter();
 
@@ -58,8 +59,14 @@ export default function ProductsPage() {
   }, [toast]);
   
   const handleDelete = async (id: string) => {
-    if (!window.confirm("Êtes-vous sûr de vouloir supprimer ce produit ?")) return;
-    
+    // Confirmation dans la page : premier clic = armer, deuxième = supprimer.
+    if (confirmDeleteId !== id) {
+      setConfirmDeleteId(id);
+      toast({ title: "Confirmer ?", description: "Clique encore sur Supprimer pour confirmer." });
+      return;
+    }
+    setConfirmDeleteId(null);
+
     try {
       await deleteDoc(doc(db, "products", id));
       toast({ title: "Succès", description: "Produit supprimé." });
@@ -174,7 +181,7 @@ export default function ProductsPage() {
               </DropdownMenuItem>
               <DropdownMenuItem className="text-destructive" onClick={() => handleDelete(product.id)}>
                 <Trash className="mr-2 h-4 w-4" />
-                Supprimer
+                {confirmDeleteId === product.id ? "Confirmer la suppression ?" : "Supprimer"}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
