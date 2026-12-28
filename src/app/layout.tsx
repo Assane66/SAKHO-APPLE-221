@@ -25,8 +25,24 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://sakhoapple.com'),
   title: 'Sakho Apple — iPhone, Samsung et Pixel à Dakar',
-  description: 'Une sélection d’iPhone fiables, disponibles au Sénégal.',
+  description: 'iPhone, Samsung et Pixel, scellés ou venant, vérifiés en boutique à la Médina, Dakar. Payez à la livraison, garantie 1 mois.',
+  openGraph: {
+    title: 'Sakho Apple — iPhone, Samsung et Pixel à Dakar',
+    description: 'iPhone, Samsung et Pixel, scellés ou venant, vérifiés en boutique à la Médina, Dakar. Payez à la livraison, garantie 1 mois.',
+    url: 'https://sakhoapple.com',
+    siteName: 'Sakho Apple',
+    type: 'website',
+    locale: 'fr_SN',
+    images: [{ url: '/og-sakho-apple.png', width: 1200, height: 630, alt: 'Logo Sakho Apple — iPhone, Samsung et Pixel à Dakar' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Sakho Apple — iPhone, Samsung et Pixel à Dakar',
+    description: 'iPhone, Samsung et Pixel, scellés ou venant, vérifiés en boutique à la Médina, Dakar. Payez à la livraison, garantie 1 mois.',
+    images: ['/og-sakho-apple.png'],
+  },
 };
 
 export default function RootLayout({
